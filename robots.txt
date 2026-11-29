@@ -1,3 +1,4 @@
 User-agent: *
+Disallow: /go/
 Allow: /
 Sitemap: https://homieclub.co/sitemap.xml
