@@ -1,5 +1,7 @@
 // Мини-апп «Панель». Данные — зашифрованный файл из ветки panel (его раз в час кладёт panel.py), ключ — в адресе кнопки бота.
 // Поисковые фразы и метки приходят от чужих людей, поэтому всё выводится только через textContent.
+// Всё внутри функции: Telegram на iPhone создаёт на странице свои глобальные переменные (head и др.) и затирал наши (01.12.2026).
+(() => {
 'use strict';
 const DATA_URL = 'https://raw.githubusercontent.com/paulferus-cmd/prognozist-site/panel/data.txt';
 // Запасные пути: raw.githubusercontent.com у части провайдеров (Вьетнам, РФ) не открывается. Первый ответивший выигрывает,
@@ -368,3 +370,4 @@ let wide0 = innerWidth;
 addEventListener('resize', () => { if (D && innerWidth !== wide0) { wide0 = innerWidth; draw(); } });
 try { per = [1, 7, 30].includes(+localStorage.per) ? +localStorage.per : 7; } catch (e) {}
 load();
+})();
