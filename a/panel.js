@@ -203,13 +203,14 @@ const SCREENS = {
   cash() {
     const ds = days(), m = money(ds), by = new Map();
     for (const d of ds) for (const [s, n] of Object.entries(D.go[d] || {})) by.set(s, (by.get(s) || 0) + n);
-    const cost = sum(ds.map(d => (D.ai[d] || 0) * D.cost)), month = D.today.slice(0, 7), dep = D.pb.filter(p => DEP.test(p.ev) && !REG.test(p.ev));
+    const usd = d => (D.usd || {})[d] ?? (D.ai[d] || 0) * D.cost;   // факт по токенам, а за дни до 01.12 — оценка
+    const cost = sum(ds.map(usd)), month = D.today.slice(0, 7), dep = D.pb.filter(p => DEP.test(p.ev) && !REG.test(p.ev));
     return [wide(el('div.tiles', null,
       el('div.tile', null, el('span', null, 'Регистрации'), el('b', null, num(m.regs)), el('small', null, perName())),
       el('div.tile', null, el('span', null, 'Депозиты'), el('b', null, num(m.deps)), el('small', null, m.users ? word(m.users, 'игрок', 'игрока', 'игроков') : perName())),
       el('div.tile', null, el('span', null, 'Внесли денег'), el('b', null, usd(m.amt)), el('small', null, 'это депозиты, не твой доход')),
       el('div.tile', null, el('span', null, 'Расход на ИИ'), el('b', null, '$' + cost.toFixed(2)),
-        el('small', null, `за месяц ≈ $${sum(Object.keys(D.ai).filter(d => d.startsWith(month)).map(d => D.ai[d] * D.cost)).toFixed(2)}`)))),
+        el('small', null, `за месяц ≈ $${sum(Object.keys(D.ai).filter(d => d.startsWith(month)).map(usd)).toFixed(2)}`)))),
       funnel(),
       card('Откуда нажимают', `Кнопка 1win, ${perName()}.`, bars('go', [...by].sort((a, b) => b[1] - a[1]).map(([s, n]) => [label(s), n]),
         {gold: 1, empty: 'Читатели кнопку ещё не нажимали. Наши с тобой нажатия (Вьетнам) не считаются.'})),
