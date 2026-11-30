@@ -82,6 +82,9 @@
   }
   tick(); setInterval(tick, 1000);
 
+  /* сайт обновляется 4 раза в день: у начавшихся матчей прячем кнопку «в экспресс» */
+  $$('.mc[data-k],.legs .add').forEach(function (c) { if (+c.dataset.k < Date.now() / 1000) c.classList.add(c.className === 'add' ? 'hide' : 'live'); });
+
   /* ── столбики бонуса поднимаются, когда до них долистали ── */
   var seen = new IntersectionObserver(function (es) {
     es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('seen'); seen.unobserve(e.target); } });
@@ -129,7 +132,7 @@
         return '<li><span>' + esc(x.t) + '<br><b>' + esc(x.w) + '</b></span>' + (x.o ? x.o.toFixed(2) : '') + '<button data-i="' + i + '" aria-label="Убрать">×</button></li>';
       }).join('') + '</ul><p>По оценке ИИ все исходы сыграют с вероятностью ' + pct + '%. Если не сыграет хотя бы один, экспресс проигран. ' +
       (all ? 'Коэффициент ориентировочный, точный — в 1win.' : 'Коэффициенты смотрите в 1win.') + ' 18+</p>' +
-      '<a class="cta" rel="sponsored nofollow" href="' + go + '">Открыть 1win</a></div>';
+      '<a class="cta" rel="sponsored nofollow" href="' + go + '">Открыть 1win</a></div><p class="warn">' + esc(document.body.dataset.warn || '') + '</p>';
   }
   document.addEventListener('click', function (e) {
     var b = e.target.closest('.add'), r = e.target.closest('.slip li button'), h = e.target.closest('.slip .h');
