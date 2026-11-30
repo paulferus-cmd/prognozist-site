@@ -66,6 +66,7 @@ clip-path:polygon(12px 0,100% 0,calc(100% - 12px) 100%,0 100%);transition:backgr
 .arena{position:relative;display:grid;grid-template-columns:1fr minmax(150px,auto) 1fr;align-items:center;min-height:360px;padding:26px 22px;
 overflow:hidden;isolation:isolate;background:#050817 url(stadium.webp) 50% 42%/cover;border-radius:6px 34px 6px 34px;
 box-shadow:0 30px 80px rgba(0,0,0,.6),inset 0 0 0 1px rgba(255,255,255,.12);margin:0 0 22px;text-decoration:none;color:var(--ink)}
+.arena.ice{background-image:url(rink.webp)}
 .arena canvas{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
 .arena::before{content:"";position:absolute;inset:0;z-index:-1;background:
 radial-gradient(60% 90% at 0 50%,color-mix(in srgb,var(--c1) 62%,transparent),transparent),
