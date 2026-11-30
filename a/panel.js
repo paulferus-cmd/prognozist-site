@@ -8,6 +8,7 @@ const DATA_URL = 'https://raw.githubusercontent.com/paulferus-cmd/prognozist-sit
 // следующий подключается, если прежние молчат; последний — копия на самом сайте, она обновляется вместе с ним (4 раза в сутки).
 const SOURCES = [[DATA_URL, 0], ['https://api.github.com/repos/paulferus-cmd/prognozist-site/contents/data.txt?ref=panel', 1500],
   ['https://cdn.jsdelivr.net/gh/paulferus-cmd/prognozist-site@panel/data.txt', 3000], ['panel.txt', 4500]];
+const usdDay = d => (D.usd || {})[d] ?? (D.ai[d] || 0) * D.cost;
 const $app = document.getElementById('app');
 let D, tab = 'sum', per = 7, filter = 'all', all = {};
 
@@ -203,7 +204,7 @@ const SCREENS = {
   cash() {
     const ds = days(), m = money(ds), by = new Map();
     for (const d of ds) for (const [s, n] of Object.entries(D.go[d] || {})) by.set(s, (by.get(s) || 0) + n);
-    const usd = d => (D.usd || {})[d] ?? (D.ai[d] || 0) * D.cost;   // факт по токенам, а за дни до 01.12 — оценка
+    const usd = usdDay;   // факт по токенам, а за дни до 01.12 — оценка
     const cost = sum(ds.map(usd)), month = D.today.slice(0, 7), dep = D.pb.filter(p => DEP.test(p.ev) && !REG.test(p.ev));
     return [wide(el('div.tiles', null,
       el('div.tile', null, el('span', null, 'Регистрации'), el('b', null, num(m.regs)), el('small', null, perName())),
@@ -287,7 +288,8 @@ const SCREENS = {
         row(D.site_at && Date.now() - Date.parse(D.site_at) < 8 * 36e5, 'Сайт обновлён', D.site_at ? when(D.site_at) : '—', `следующий раз ${when(D.next_site)}`),
         row(!D.err.length, 'Источники', D.err.length ? 'есть сбой' : 'все ответили', D.err.length ? 'молчат: ' + D.err.join(', ') : `Метрика, Telegram, 1win`),
         row(D.ping < 200, 'Очередь в поисковики', num(D.ping), 'изменившихся страниц, уйдут в следующий прогон'),
-        row((D.ai[D.today] || 0) < 40, 'Разборов сегодня', `${D.ai[D.today] || 0} из 40`, 'потолок в сутки, чтобы не переплатить за ИИ'))),
+        row((D.ai[D.today] || 0) < 40, 'Разборов сегодня', `${D.ai[D.today] || 0} · $${usdDay(D.today).toFixed(2)}`, 'бюджет $1,43 в сутки, со сверкой фактов'),
+      ...Object.keys(D.votes || {}).map(n => row(true, `«Сугроб», голоса за серию ${n}`, `А ${D.votes[n].a || 0} · Б ${D.votes[n].b || 0}`, 'люди без Вьетнама')))),
       card('Важные даты', null, el('ul.rows', null, todo.map(([d, name, small]) => el('li', null, el('i', {style: 'font-size:12px'}, left(d)), el('b', null, name), el('em', null, shortDay(d) + (d.slice(0, 4) !== D.today.slice(0, 4) ? d.slice(0, 4).replace('20', '.') : '')),
         el('small', null, `${left(d) ? 'через ' + word(left(d), 'день', 'дня', 'дней') : 'сегодня'} · ${small}`))))),
       wide(card('Быстрый переход', null, el('div.links', null, [['https://homieclub.co/', 'Сайт'], [`https://t.me/${D.channel}`, 'Канал'], ['https://1win.partners/panel/dashboard', 'Кабинет 1win'],
