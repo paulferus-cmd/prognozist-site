@@ -2,6 +2,10 @@
 // Поисковые фразы и метки приходят от чужих людей, поэтому всё выводится только через textContent.
 'use strict';
 const DATA_URL = 'https://raw.githubusercontent.com/paulferus-cmd/prognozist-site/panel/data.txt';
+// Запасные пути: raw.githubusercontent.com у части провайдеров (Вьетнам, РФ) не открывается. Первый ответивший выигрывает,
+// следующий подключается, если прежние молчат; последний — копия на самом сайте, она обновляется вместе с ним (4 раза в сутки).
+const SOURCES = [[DATA_URL, 0], ['https://api.github.com/repos/paulferus-cmd/prognozist-site/contents/data.txt?ref=panel', 1500],
+  ['https://cdn.jsdelivr.net/gh/paulferus-cmd/prognozist-site@panel/data.txt', 3000], ['panel.txt', 4500]];
 const $app = document.getElementById('app');
 let D, tab = 'sum', per = 7, filter = 'all', all = {};
 
@@ -232,6 +236,7 @@ const SCREENS = {
       card('По каким запросам находят', `Яндекс показывает не все фразы, ${perName()}.`, bars('ph', group(S().phrases, ds), {n: 8, empty: 'Запросов пока нет.'})),
       card('Какие страницы открывают', `Первая страница визита, ${perName()}.`, bars('pg', group(S().pages, ds).map(([p, n]) => [p === '/' ? 'Главная' : S().names[p] || p, n, null, D.host + p]), {n: 8, empty: 'Визитов пока нет.'})),
       card('Откуда приходят', null, bars('src', group(S().src, ds))),
+      card('Поисковики', `Визиты из поиска, ${perName()}.`, bars('en', [...new Map([['Яндекс', 0], ['Google', 0], ['Bing', 0], ...group(S().engines || [], ds)])].sort((a, b) => b[1] - a[1]))),
       card('Страны', null, bars('cc', group(S().countries, ds))),
       card('Устройства', null, bars('dev', group(S().devices, ds))),
       card('Страницы в поиске Яндекса', `Из ${num(D.pages)} на сайте. Цифра обновляется вручную: напиши боту «в поиске 12».`,
@@ -326,15 +331,27 @@ function fail(title, text, again) {
   $app.replaceChildren(el('div.state', null, el('h1', null, title), el('p', null, text), again && el('button.btn', {onclick: load}, 'Повторить')));
 }
 
+function first() {   // самый быстрый из источников; зависший через 12 секунд бросаем
+  const stop = [];
+  const one = ([url, wait]) => new Promise((ok, no) => {
+    const ctl = new AbortController(), start = setTimeout(() => {
+      const end = setTimeout(() => ctl.abort(), 12000);
+      fetch(url + (url.includes('?') ? '&' : '?') + 't=' + Math.floor(Date.now() / 6e4), {cache: 'no-store', signal: ctl.signal, headers: url.includes('api.github') ? {Accept: 'application/vnd.github.raw+json'} : {}})
+        .then(r => { if (!r.ok) throw new Error(r.status); return r.text(); })
+        .then(t => { if (t.trim().length < 100) throw new Error('пусто'); ok(t.trim()); }).catch(no).finally(() => clearTimeout(end));
+    }, wait);
+    stop.push(() => { clearTimeout(start); ctl.abort(); });
+  });
+  return Promise.any(SOURCES.map(one)).finally(() => stop.forEach(f => f()));
+}
+
 async function load() {
   const k = (location.hash.match(/[#&?]k=([\w-]{43})/) || [])[1];
   if (!k) return fail('Панель закрыта', 'Открой её кнопкой «Панель» в боте статистики: ключ лежит только там.');
   const bytes = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
   let raw;
   try {
-    const r = await fetch(`${DATA_URL}?t=${Math.floor(Date.now() / 6e4)}`, {cache: 'no-store'});
-    if (!r.ok) throw new Error(r.status);
-    raw = bytes((await r.text()).trim());
+    raw = bytes(await first());
   } catch (e) {
     return D ? null : fail('Не загрузилось', 'Файл с цифрами не скачался. Проверь интернет или VPN и попробуй ещё раз.', true);
   }
@@ -344,8 +361,9 @@ async function load() {
   } catch (e) {
     return fail('Ключ не подошёл', 'Закрой панель и открой заново кнопкой в боте.');
   }
-  draw();
+  try { draw(); } catch (e) { fail('Не нарисовалось', 'Пришли скриншот: ' + e.message, true); }
 }
+addEventListener('error', e => { if (!D) fail('Ошибка', 'Пришли скриншот: ' + (e.message || 'скрипт не загрузился'), true); });
 let wide0 = innerWidth;
 addEventListener('resize', () => { if (D && innerWidth !== wide0) { wide0 = innerWidth; draw(); } });
 try { per = [1, 7, 30].includes(+localStorage.per) ? +localStorage.per : 7; } catch (e) {}
