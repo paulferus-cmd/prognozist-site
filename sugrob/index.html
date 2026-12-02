@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Сугроб: голосование за серию 3</title>
-<meta name="description" content="Робот с Авито тренирует худший хоккейный клуб страны. А или Б: выбираете вы, серия 3 снимается по итогам голосования.">
+<title>Сугроб: голосование за серию 4</title>
+<meta name="description" content="Робот с Авито тренирует худший хоккейный клуб страны. А или Б: выбираете вы, серия 4 снимается по итогам голосования.">
 <meta name="robots" content="noindex,follow"><meta name="theme-color" content="#060918">
 <link rel="icon" type="image/png" sizes="120x120" href="../favicon-120.png">
 <meta property="og:type" content="website"><meta property="og:title" content="Сугроб: А или Б?"><meta property="og:description" content="Робот с Авито тренирует худший хоккейный клуб страны. Решаете вы.">
@@ -31,24 +31,24 @@ footer{max-width:860px;margin:0 auto;padding:18px 16px 40px;color:var(--dim);fon
 </head><body><main>
 <div class="hero"><img src="../a/sugrob.webp" width="1280" height="472" alt="Хоккейный клуб «Сугроб»: робот в шапке, баба Нюра, директор и игроки на льду"></div>
 <h1>Сугроб</h1>
-<p class="ep">Серия 2. Дальше «Лесоруб», а каток закрыли</p>
-<p class="lead">Робот с Авито тренирует худший хоккейный клуб страны. С «Кувалдой» проиграли 0:1: выпало 593, а для победы нужно было не больше 61. Теперь в зале пункт выдачи, и робот нашёл два варианта. Какой снимаем, решаете вы.</p>
+<p class="ep">Серия 3. Робота вернули продавцу</p>
+<p class="lead">Робот с Авито тренирует худший хоккейный клуб страны. С «Лесорубом» играли между полок и проиграли 0:1: выпало 873, а для победы нужно было не больше 40. Робота упаковали и отправили продавцу. Команда может его вернуть. Как, решаете вы.</p>
 <div class="v">
-<button data-v="a"><img src="../a/sugrob-a.webp?v=2" width="560" height="560" alt="Матч между стеллажами пункта выдачи"><span class="t"><b><i>А.</i> Между полок</b><span>Играем прямо в пункте выдачи. Соперник заблудится. Шанс 4%.</span><em>За А</em></span></button>
-<button data-v="b"><img src="../a/sugrob-b.webp?v=2" width="560" height="560" alt="Команда на ночном озере"><span class="t"><b><i>Б.</i> На озере</b><span>Лёд держит девять человек, а нас одиннадцать. Шанс 7%.</span><em>За Б</em></span></button>
+<button data-v="a"><img src="../a/sugrob-a.webp?v=3" width="560" height="560" alt="Игроки на коньках бегут за фурой по ночному зимнику"><span class="t"><b><i>А.</i> Догнать фуру</b><span>Бежим за фурой на коньках по зимнику. Шанс 6%.</span><em>За А</em></span></button>
+<button data-v="b"><img src="../a/sugrob-b.webp?v=3" width="560" height="560" alt="Директор вытряхивает мелочь из жестяной кассы"><span class="t"><b><i>Б.</i> Выкупить робота</b><span>В кассе клуба 312 ₽, а робот стоит 4 990 ₽. Шанс 3%.</span><em>За Б</em></span></button>
 </div>
-<div id="r" hidden><b>Голос принят</b><p>Что выбрали зрители и что выпало на кубике, узнаете в серии 3. Она выйдет на тех же каналах: <a href="https://www.youtube.com/@ii_v_sporte" rel="noopener">YouTube</a>, <a href="https://www.tiktok.com/@ii_v_sporte" rel="noopener">TikTok</a>, <a href="https://www.instagram.com/ii_v_sporte/" rel="noopener">Instagram</a>.</p>
+<div id="r" hidden><b>Голос принят</b><p>Что выбрали зрители и что выпало на кубике, узнаете в серии 4. Она выйдет на тех же каналах: <a href="https://www.youtube.com/@ii_v_sporte" rel="noopener">YouTube</a>, <a href="https://www.tiktok.com/@ii_v_sporte" rel="noopener">TikTok</a>, <a href="https://www.instagram.com/ii_v_sporte/" rel="noopener">Instagram</a>.</p>
 <p>Настоящие матчи наш ИИ тоже разбирает: форма, таблицы, шансы.</p><a class="tg" href="../?utm_source=sugrob">Посмотреть разборы</a></div>
 </main><footer>Все герои, клубы и события вымышлены. Сайт для лиц старше 18 лет.</footer>
 <script>
 (function () {
-  var KEY = 'sugrob-2', box = document.getElementById('r'), bs = [].slice.call(document.querySelectorAll('.v button'));
+  var KEY = 'sugrob-3', box = document.getElementById('r'), bs = [].slice.call(document.querySelectorAll('.v button'));
   function done(v) { bs.forEach(function (b) { b.disabled = true; b.className = b.dataset.v === v ? 'on' : 'off'; if (b.dataset.v === v) b.querySelector('em').textContent = 'Твой голос'; }); box.hidden = false; }
   var old = null; try { old = localStorage.getItem(KEY); } catch (e) {}
   if (old) done(old);
   bs.forEach(function (b) { b.addEventListener('click', function () {
     /* голос — виртуальная страница в Метрике: считаем уникальных людей по адресу */
-    try { ym(114755429, 'hit', '/sugrob/golos/2/' + b.dataset.v + '/'); } catch (e) {}
+    try { ym(114755429, 'hit', '/sugrob/golos/3/' + b.dataset.v + '/'); } catch (e) {}
     try { localStorage.setItem(KEY, b.dataset.v); } catch (e) {}
     done(b.dataset.v); box.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
   }); });
