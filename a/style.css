@@ -167,6 +167,8 @@ background:linear-gradient(100deg,#0e6fb0,#13256b);border-radius:4px 24px 4px 24
 .sub b{font:900 32px/1 var(--cond)}.sub span{color:#d9ecff;font-size:16px}
 .cta-tg{padding:14px 26px;background:#fff;color:#0a3a63;text-decoration:none;font:900 24px/1 var(--cond);clip-path:polygon(10px 0,100% 0,calc(100% - 10px) 100%,0 100%)}
 .cta-tg:hover{background:var(--ice)}
+.news{margin:26px 0;padding:14px 20px;background:var(--bowl);box-shadow:inset 3px 0 var(--gold);color:var(--dim);font-size:16px}
+.news a{color:var(--gold);font-weight:800}.news a:hover{color:var(--ink)}
 
 /* факты */
 .factors{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));gap:12px}
