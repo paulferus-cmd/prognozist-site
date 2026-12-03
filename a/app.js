@@ -82,14 +82,8 @@
   }
   tick(); setInterval(tick, 1000);
 
-  /* сайт обновляется 4 раза в день: у начавшихся матчей прячем кнопку «в экспресс» */
-  $$('.mc[data-k],.legs .add').forEach(function (c) { if (+c.dataset.k < Date.now() / 1000) c.classList.add(c.className === 'add' ? 'hide' : 'live'); });
-
-  /* ── столбики бонуса поднимаются, когда до них долистали ── */
-  var seen = new IntersectionObserver(function (es) {
-    es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('seen'); seen.unobserve(e.target); } });
-  }, { threshold: .35 });
-  $$('.deal').forEach(function (d) { seen.observe(d); });
+  /* сайт обновляется 4 раза в день: у начавшихся матчей карточка помечается «матч начался» */
+  $$('.mc[data-k]').forEach(function (c) { if (+c.dataset.k < Date.now() / 1000) c.classList.add('live'); });
 
   /* ── цели Метрики: дочитал разбор, увидел блок БК, долистал до конца; раскрыл справку ── */
   var ym = +document.body.dataset.ym;
@@ -129,49 +123,4 @@
       });
     }
   }
-
-  /* ── экспресс: сколько событий, бонус букмекера и честный шанс по оценке ИИ ── */
-  var KEY = 'slip', go = document.body.dataset.go, BON = { 5: 7, 6: 8, 7: 9, 8: 10, 9: 11, 10: 12 };
-  var items = [];
-  try { items = JSON.parse(localStorage.getItem(KEY)) || []; } catch (e) { items = []; }
-  items = items.filter(function (x) { return x && x.k > Date.now() / 1000; });
-  var box, opened = false;
-  function esc(s) { var d = document.createElement('i'); d.textContent = s; return d.innerHTML; }
-  function word(n) { var a = n % 10, b = n % 100; return a === 1 && b !== 11 ? 'событие' : a > 1 && a < 5 && (b < 12 || b > 14) ? 'события' : 'событий'; }
-  function draw() {
-    try { localStorage.setItem(KEY, JSON.stringify(items)); } catch (e) { /* приватный режим: экспресс живёт до закрытия страницы */ }
-    $$('.add').forEach(function (b) {
-      var on = items.some(function (x) { return x.id === b.dataset.id; });
-      b.setAttribute('aria-pressed', on);
-      if (b.dataset.off) b.firstChild.textContent = on ? 'В экспрессе' : b.dataset.off;
-    });
-    var n = items.length, ok = items.filter(function (x) { return !x.o || x.o >= 1.25; }).length;
-    var bonus = ok >= 11 ? 15 : BON[ok] || 0, all = n && items.every(function (x) { return x.o; });
-    var odds = items.reduce(function (s, x) { return s * (x.o || 1); }, 1), ch = items.reduce(function (s, x) { return s * x.p / 100; }, 1) * 100;
-    $$('.lad li').forEach(function (li) { li.classList.toggle('on', n > 0 && +li.dataset.e <= ok); });
-    if (!go) return;
-    if (!box) { box = document.createElement('div'); box.className = 'slip'; document.body.appendChild(box); }
-    box.classList.toggle('on', n > 0); box.classList.toggle('open', opened && n > 0);
-    if (!n) return;
-    var pct = ch >= 10 ? Math.round(ch) : ch >= 1 ? ch.toFixed(1).replace('.', ',') : ch.toFixed(2).replace('.', ',');
-    var next = bonus ? 'Бонус 1win к выигрышу: +' + bonus + '%' : 'До бонуса +7% осталось ' + (5 - ok) + ' ' + word(5 - ok);
-    box.innerHTML = '<div class="m"><i style="width:' + Math.min(ok / 11 * 100, 100) + '%"></i></div>' +
-      '<button class="h" aria-expanded="' + opened + '"><b>Экспресс: ' + n + ' ' + word(n) + '</b><span>' + next + '</span><em>' + (all ? '×' + odds.toFixed(2) : '') + '</em></button>' +
-      '<div class="p"><ul>' + items.map(function (x, i) {
-        return '<li><span>' + esc(x.t) + '<br><b>' + esc(x.w) + '</b></span>' + (x.o ? x.o.toFixed(2) : '') + '<button data-i="' + i + '" aria-label="Убрать">×</button></li>';
-      }).join('') + '</ul><p>По оценке ИИ все исходы сыграют с вероятностью ' + pct + '%. Если не сыграет хотя бы один, экспресс проигран. ' +
-      (all ? 'Коэффициент ориентировочный, точный — в 1win.' : 'Коэффициенты смотрите в 1win.') + ' 18+</p>' +
-      '<a class="cta" rel="sponsored nofollow" href="' + go + '">Открыть 1win</a></div><p class="warn">' + esc(document.body.dataset.warn || '') + '</p>';
-  }
-  document.addEventListener('click', function (e) {
-    var b = e.target.closest('.add'), r = e.target.closest('.slip li button'), h = e.target.closest('.slip .h');
-    if (b) {
-      e.preventDefault();
-      var had = items.some(function (x) { return x.id === b.dataset.id; });
-      items = had ? items.filter(function (x) { return x.id !== b.dataset.id; })
-        : items.concat({ id: b.dataset.id, t: b.dataset.t, w: b.dataset.w, p: +b.dataset.p, o: +b.dataset.o || 0, k: +b.dataset.k });
-      draw();
-    } else if (r) { items.splice(+r.dataset.i, 1); draw(); } else if (h) { opened = !opened; draw(); }
-  });
-  draw();
 })();
