@@ -183,6 +183,23 @@ const funnel = () => {
     el('p.note', null, 'Нажатия считает Метрика, регистрации и депозиты присылает 1win. Посты в Telegram ведут на ту же кнопку, поэтому нажатий может быть больше, чем визитов.')));
 };
 
+// Дзен: переходы на сайт — из Метрики (каждый час), подписчики и просмотры — из студии Дзена (раз в день, API у Дзена нет)
+function dzenCard() {
+  const studio = D.dzen || {}, sd = Object.keys(studio).sort(), lastDay = sd[sd.length - 1], last = lastDay ? studio[lastDay] : null;
+  const vis = (S().dzen || {}).days || {}, came = sum(days().map(d => vis[d] || 0));
+  const pages = group(((S().dzen || {}).pages) || [], days());
+  const row = (name, val, small) => el('li', null, el('i', null, '›'), el('b', null, name), el('em', null, val), el('small', null, small));
+  return card('Дзен', 'Переходы на сайт считает Метрика каждый час. Подписчики и просмотры Дзен отдаёт только в студии — их списываем раз в день.',
+    el('ul.rows', null,
+      row('Переходы на сайт', num(came), perName()),
+      row('Подписчики', last && last.subs != null ? num(last.subs) : '—', last ? `на ${shortDay(lastDay)}` : 'ещё не списывали'),
+      row('Просмотры', last && last.views != null ? num(last.views) : '—', last && last.reads != null ? `дочитали ${num(last.reads)}` : 'по всем статьям')),
+    chart([{name: 'Из Дзена', color: 'var(--s2)', get: d => vis[d] || 0}], chartDays(), {label: 'Переходы из Дзена на сайт по дням', half: 1}),
+    bars('dzp', pages.map(([p, n]) => [S().names[p] || p, n, null, D.host + p]), {n: 6, empty: 'С Дзена на сайт пока не переходили.'}),
+    bars('dza', ((last && last.articles) || []).map(a => [a.title, a.views || 0, a.reads != null ? `дочитали ${num(a.reads)}` : null, a.url]),
+      {n: 6, empty: 'Статей пока нет.'}));
+}
+
 const SCREENS = {
   sum() {
     const ds = days(), old = before(), h = played(ds), hits = h.filter(m => m.hit).length, subs = at(D.subs, D.today), idx = at(D.index, D.today);
@@ -243,6 +260,7 @@ const SCREENS = {
       card('Поисковики', `Визиты из поиска, ${perName()}.`, bars('en', [...new Map([['Яндекс', 0], ['Google', 0], ['Bing', 0], ...group(S().engines || [], ds)])].sort((a, b) => b[1] - a[1]))),
       card('Страны', null, bars('cc', group(S().countries, ds))),
       card('Устройства', null, bars('dev', group(S().devices, ds))),
+      wide(dzenCard()),
       card('Страницы в поиске Яндекса', `Из ${num(D.pages)} на сайте. Цифра обновляется вручную: напиши боту «в поиске 12».`,
         Object.keys(D.index).length ? chart([{name: 'В поиске', color: 'var(--s1)', get: d => at(D.index, d)}], Object.keys(D.index).sort().slice(-14), {label: 'Страниц в поиске Яндекса', half: 1}) : el('p', null, 'Ещё не записывали.')),
       card('Подписчики канала', null, subDays.length ? chart([{name: 'Подписчики', color: 'var(--s3)', get: d => D.subs[d]}], subDays, {label: 'Подписчики по дням', half: 1}) : el('p', null, 'Нет данных.')),
@@ -295,7 +313,7 @@ const SCREENS = {
       wide(card('Быстрый переход', null, el('div.links', null, [['https://homieclub.co/', 'Сайт'], [`https://t.me/${D.channel}`, 'Канал'], ['https://1win.partners/panel/dashboard', 'Кабинет 1win'],
         ['https://metrika.yandex.ru/dashboard?id=114755429', 'Метрика'], ['https://webmaster.yandex.ru/site/https:homieclub.co:443/indexing/searchable/', 'Вебмастер'],
         ['https://search.google.com/search-console?resource_id=https%3A%2F%2Fhomieclub.co%2F', 'Google'], ['https://www.bing.com/webmasters/home', 'Bing'],
-        ['https://github.com/paulferus-cmd/prognozist/actions', 'Прогоны']].map(([u, n]) => link(u, n))))),
+        ['https://dzen.ru/profile/editor/id/6b1120d3d225c80a2ee24932', 'Дзен'], ['https://github.com/paulferus-cmd/prognozist/actions', 'Прогоны']].map(([u, n]) => link(u, n))))),
       wide(card('Что можно написать боту', null, el('ul.rows', null, [['/stats', 'прислать сводку текстом'], ['в поиске 12', 'записать, сколько страниц взял Яндекс'], ['ссылка 1win', 'заменить партнёрскую ссылку на сайте и в постах']].map(([a, b]) =>
         el('li', null, el('i', null, '›'), el('b', null, a), el('em', null, ''), el('small', null, b)))), el('p.note', null, 'Бот читает сообщения раз в час.')))];
   },
