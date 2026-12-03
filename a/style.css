@@ -207,14 +207,17 @@ p>a+small{color:var(--dim);font-size:14px;margin-left:6px}
 footer{max-width:1080px;margin:48px auto 0;padding:22px 16px 120px;color:var(--dim);font-size:14px;border-top:1px solid rgba(255,255,255,.12)}
 
 /* Легальные БК под вердиктом ИИ: карточка-баннер — своя картинка бренда (Flow), официальный логотип, кнопка в стиле бренда.
-   Карточки разные по цвету, форме и движению (.b-<go>). Вся карточка — ссылка (большая цель для пальца). */
+   Карточки разные по цвету, форме и движению (.b-<go>). Вся карточка — ссылка (большая цель для пальца).
+   Логотип, текст и кнопка — в cqw (доля ширины карточки): пропорции одни и те же на телефоне, в ряду и в широком баннере. */
 .bk{margin:0 0 26px;background:var(--bowl);border:1px solid var(--line);border-radius:6px;overflow:hidden}
 .bk-h{margin:0;padding:14px 20px 12px;color:var(--dim);font:700 15px/1.35 var(--body)}.bk-h b{color:var(--ink)}
 .bk-g{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px;padding:0 16px 16px}
 .bk-c{display:block;color:var(--ink);text-decoration:none;background:#07080d;border:1px solid color-mix(in srgb,var(--bk) 55%,transparent);border-radius:8px;
 overflow:hidden;transition:transform .25s,box-shadow .25s}
 .bk-c:hover{transform:translateY(-3px);box-shadow:0 14px 30px rgba(0,0,0,.5),0 0 24px -6px var(--bk)}
-.bk-art{position:relative;display:block;aspect-ratio:2/1;overflow:hidden;background:var(--bowl2)}
+.bk-art{position:relative;display:block;aspect-ratio:2/1;overflow:hidden;background:var(--bowl2);container-type:inline-size}
+/* Одна БК на ПК — широкий баннер 3:1 на всю ширину блока (картинка 16:9 показывается средней полосой, мяч в ней). */
+@media(min-width:761px){.bk-g:has(>.bk-c:only-child) .bk-art{aspect-ratio:3/1}.bk-g:has(>.bk-c:only-child) .bk-t{width:50%}}
 .bk-in{position:absolute;left:0;right:0;top:50%;aspect-ratio:960/536;translate:0 -50%;container-type:inline-size}
 .bk-in>img:first-child{display:block;width:100%;height:100%}
 .bk-in::after{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,rgba(5,6,10,.95),rgba(5,6,10,.72) 32%,rgba(5,6,10,0) 60%)}
@@ -244,20 +247,43 @@ background:radial-gradient(closest-side,transparent 60%,rgba(255,106,19,.6) 76%,
 .b-winline .bk-o{animation:bkturn 9s linear infinite}@keyframes bkturn{to{rotate:1turn}}
 .b-winline .bk-o.pk{animation:bkin 4.5s cubic-bezier(.15,.7,.3,1) infinite}
 @keyframes bkin{0%{opacity:0;transform:translateX(-46cqw)}8%{opacity:1}32%{transform:translateX(.8cqw)}38%,86%{opacity:1;transform:none}96%,100%{opacity:0;transform:none}}
-.bk-t{position:absolute;inset:0;z-index:3;display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between;gap:6px;padding:14px 16px;width:58%}
-.bk-t .bk-l{height:24px;width:auto;max-width:100%}
-.bk-t b{font:800 17px/1.2 var(--body);text-shadow:0 1px 6px #000}
+/* PARI: взрыв стекла в их бирюзе и лайме (как на их баннерах). Мяч/шайба летит из глубины и пробивает стекло: в момент
+   удара — лаймовая вспышка, волны-треугольники (треугольник — из их логотипа) и толчок камеры; потом висит в ядре взрыва
+   и улетает на зрителя. Все части в одном цикле 4.2 с. Кнопка — лаймовая стрелка, бонус — крупным лаймом. */
+.b-pari .bk-in{transform-origin:72% 49%;animation:bkkick 4.2s ease-out infinite}
+@keyframes bkkick{0%{scale:1}26%{scale:1.03}30%{scale:1.07}46%,100%{scale:1}}
+.b-pari .bk-fx{left:var(--x);top:var(--y);width:36%;aspect-ratio:1;translate:-50% -50%;mix-blend-mode:screen}
+.b-pari .bk-fx::before,.b-pari .bk-fx::after{content:"";position:absolute;inset:0;opacity:0;animation:bkwave 4.2s cubic-bezier(.1,.6,.3,1) infinite;
+background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M50 10 95 88H5Z' fill='none' stroke='%23C8F000' stroke-width='3' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat,
+radial-gradient(closest-side,rgba(200,240,0,.7),rgba(0,199,177,.25) 55%,transparent)}
+.b-pari .bk-fx::after{animation-delay:.16s;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M50 10 95 88H5Z' fill='none' stroke='%2300C7B1' stroke-width='2' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat}
+@keyframes bkwave{0%,27%{opacity:0;scale:.2}30%{opacity:1}72%,100%{opacity:0;scale:2.4}}
+.b-pari .bk-o{animation:bkbreak 4.2s infinite}
+@keyframes bkbreak{0%{opacity:0;transform:translateY(0) scale(.1) rotate(-320deg);animation-timing-function:cubic-bezier(.55,0,.95,.55)}
+6%{opacity:1}28%{transform:translateY(0) scale(1.22) rotate(0);animation-timing-function:cubic-bezier(.2,.8,.3,1)}
+40%{transform:translateY(0) scale(1) rotate(0);animation-timing-function:ease-in-out}62%{transform:translateY(-2.2cqw) scale(1) rotate(16deg);animation-timing-function:ease-in-out}
+82%{opacity:1;transform:translateY(0) scale(1) rotate(0);animation-timing-function:cubic-bezier(.6,0,1,.5)}94%,100%{opacity:0;transform:translateY(0) scale(2.6) rotate(50deg)}}
+.b-pari .bk-o.pk{animation-name:bkbreakp}
+@keyframes bkbreakp{0%{opacity:0;transform:translateY(0) scale(.1) rotate(-35deg);animation-timing-function:cubic-bezier(.55,0,.95,.55)}
+6%{opacity:1}28%{transform:translateY(0) scale(1.2) rotate(0);animation-timing-function:cubic-bezier(.2,.8,.3,1)}
+40%{transform:translateY(0) scale(1) rotate(0);animation-timing-function:ease-in-out}62%{transform:translateY(-1.8cqw) scale(1) rotate(-5deg);animation-timing-function:ease-in-out}
+82%{opacity:1;transform:translateY(0) scale(1) rotate(0);animation-timing-function:cubic-bezier(.6,0,1,.5)}94%,100%{opacity:0;transform:translateY(0) scale(2.4) rotate(12deg)}}
+.b-pari .bk-t b{color:#C8F000;font:900 clamp(21px,6.1cqw,54px)/1 var(--cond);text-transform:uppercase;letter-spacing:.01em;text-shadow:0 2px 12px #000}
+.bk-c.b-pari .cta{background:#C8F000;color:#0B0F0C;clip-path:polygon(0 0,calc(100% - .55em) 0,100% 50%,calc(100% - .55em) 100%,0 100%);padding-right:1.25em}
+.bk-t{position:absolute;inset:0;z-index:3;display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between;gap:6px;padding:3.4cqw 3.6cqw;width:58%}
+.bk-t .bk-l{height:clamp(20px,5.2cqw,44px);width:auto;max-width:100%}
+.bk-t b{font:800 clamp(15px,3.7cqw,28px)/1.2 var(--body);text-shadow:0 1px 6px #000}
 .bk-n{justify-self:start;padding:5px 10px 4px;background:var(--bk);color:var(--bk-ink);font:900 24px/1 var(--cond);letter-spacing:.02em;text-transform:uppercase;
 clip-path:polygon(8px 0,100% 0,calc(100% - 8px) 100%,0 100%)}
 .bk-c .cta,.bkbar .cta{background:var(--bk);color:var(--bk-ink);white-space:nowrap}
-.bk-c .cta{font-size:22px;padding:11px 16px}
+.bk-c .cta{font-size:clamp(18px,4.7cqw,34px);padding:.5em .75em}
 .bk-i{display:inline-block;width:.95em;height:.95em;margin-left:.35em;vertical-align:-.12em;background:center/contain no-repeat;animation:bkroll 1.8s ease-in-out infinite}
 .bk-i.pk{width:1.15em;height:.75em;vertical-align:-.02em;animation:bkslide 1.8s ease-in-out infinite}
 @keyframes bkroll{0%,100%{transform:none}45%{transform:translateX(6px) rotate(220deg)}}@keyframes bkslide{0%,100%{transform:none}40%{transform:translateX(7px)}}
 .bk-c small,.bkbar small{display:block;color:var(--dim);font-size:11px;line-height:1.35}.bk-c small{padding:7px 12px 8px}
 .bk .warn{padding:12px 20px;font-size:15px}
-@media(max-width:560px){.bk-h{padding:12px 14px 10px}.bk-g{grid-template-columns:1fr;padding:0 10px 10px;gap:10px}.bk-t{padding:12px}
-.bk-c .cta{font-size:20px;padding:10px 13px}.bk-t .bk-l{height:20px}.bk .warn{padding:10px 14px;font-size:14px}}
+@media(max-width:560px){.bk-h{padding:12px 14px 10px}.bk-g{grid-template-columns:1fr;padding:0 10px 10px;gap:10px}
+.bk .warn{padding:10px 14px;font-size:14px}}
 .bkbar{position:fixed;left:0;right:0;bottom:0;z-index:60;background:#0a1030;border-top:3px solid var(--bk);box-shadow:0 -12px 32px rgba(0,0,0,.55);
 transform:translateY(115%);transition:transform .4s cubic-bezier(.2,.9,.25,1.15)}
 .bkbar.on{transform:none}.bkbar[hidden]{display:none}

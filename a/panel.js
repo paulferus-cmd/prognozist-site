@@ -46,6 +46,7 @@ const word = (n, one, few, many) => {
 };
 const sum = a => a.reduce((x, y) => x + y, 0);
 const usd = n => '$' + (n % 1 ? n.toFixed(2) : num(n));
+const rub = n => num(n) + ' ₽';
 const shortDay = d => d.slice(8) + '.' + d.slice(5, 7);
 const when = iso => new Date(iso).toLocaleString('ru-RU', {day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit'}).replace(',', '');
 const clock = iso => new Date(iso).toLocaleTimeString('ru-RU', {hour: '2-digit', minute: '2-digit'});
@@ -79,11 +80,17 @@ const S = () => D.site || {src: [], phrases: [], countries: [], devices: [], pag
 const visits = ds => sum(S().src.filter(r => ds.includes(r[0])).map(r => r[2]));
 const search = ds => sum(S().src.filter(r => ds.includes(r[0]) && r[1] === SEARCH).map(r => r[2]));
 const clicks = ds => sum(ds.map(d => sum(Object.values(D.go[d] || {}))));
-const REG = /reg|sign/i, DEP = /dep|ftd/i;
+// события PARI (пишет скрипт-приёмник): регистрация, первый депозит, депозит, бейслайн пробит
+const REG = /регистр|reg|sign/i, FTD = /первый|ftd/i, DEP = /депозит|dep|ftd/i, BASE = /бейслайн|baseline/i;
+const CPA = 5500;   // ₽ за игрока, пробившего бейслайн 500 ₽ (PARI, оффер 812)
 const money = ds => {
   const list = D.pb.filter(p => ds.includes(mskDay(p.t)));
-  const regs = list.filter(p => REG.test(p.ev)), deps = list.filter(p => DEP.test(p.ev) && !REG.test(p.ev));
-  return {list, regs: regs.length, deps: deps.length, users: new Set(deps.map(p => p.user)).size, amt: sum(deps.map(p => p.amt))};
+  const deps = list.filter(p => DEP.test(p.ev)), most = new Map();
+  // ponytail: deposits_amount у PARI похоже на сумму всех депозитов игрока — берём максимум на игрока; если окажется суммой
+  // одного депозита, цифра будет занижена (поправить на sum по событиям «депозит»)
+  for (const p of deps) most.set(p.user, Math.max(most.get(p.user) || 0, p.amt || 0));
+  return {list, regs: list.filter(p => REG.test(p.ev)).length, ftd: list.filter(p => FTD.test(p.ev)).length,
+    base: list.filter(p => BASE.test(p.ev)).length, users: most.size, amt: sum([...most.values()])};
 };
 const played = ds => D.matches.filter(m => m.hit !== null && inPer(m.t, ds));
 const at = (hist, day) => { const k = Object.keys(hist).filter(d => d <= day).sort().pop(); return k ? hist[k] : null; };
@@ -159,11 +166,11 @@ const chartDays = () => per === 1 ? lastDays(7) : days();   // «Сегодня�
 // ── экраны ──
 const PICK = {home: 'победа хозяев', draw: 'ничья', away: 'победа гостей'};
 const pickName = m => m.p === 'draw' ? 'ничья' : 'победа: ' + (m.p === 'home' ? m.h : m.a);
-const EV = p => REG.test(p.ev) ? 'Регистрация' : DEP.test(p.ev) ? 'Депозит' : p.ev || 'Событие 1win';
+const EV = p => p.ev ? p.ev[0].toUpperCase() + p.ev.slice(1) : 'Событие ' + (p.brand || '');
 const label = s => D.labels[s] || s || 'без метки';
 
 function pbRow(p) {
-  return el('li.cash', null, el('i', null, REG.test(p.ev) ? '+' : '$'), el('b', null, EV(p)), el('em', null, p.amt ? usd(p.amt) : ''),
+  return el('li.cash', null, el('i', null, REG.test(p.ev) ? '+' : BASE.test(p.ev) ? '★' : '₽'), el('b', null, EV(p)), el('em', null, p.amt ? rub(p.amt) : ''),
     el('small', null, [when(p.t), label(p.sub), p.cc, p.user && 'игрок ' + p.user].filter(Boolean).join(' · ')));
 }
 function matchRow(m) {
@@ -176,11 +183,11 @@ function matchRow(m) {
 const funnel = () => {
   const ds = days(), v = visits(ds), c = clicks(ds), m = money(ds);
   return wide(card('Путь к деньгам', `${perName()[0].toUpperCase() + perName().slice(1)}: сколько людей дошло до каждого шага.`,
-    el('ul.bars', null, [['Зашли на сайт', v], ['Нажали кнопку 1win', c, v, 'от визитов'], ['Зарегистрировались', m.regs, c, 'от нажатий'],
-      ['Внесли депозит', m.users, m.regs, 'от регистраций']].map(([name, n, of, what], i) => el('li', null, el('span', null, name), el('b', null, num(n)),
+    el('ul.bars', null, [['Зашли на сайт', v], ['Нажали кнопку БК', c, v, 'от визитов'], ['Зарегистрировались', m.regs, c, 'от нажатий'],
+      ['Внесли первый депозит', m.ftd, m.regs, 'от регистраций'], ['Пробили бейслайн', m.base, m.ftd, 'от первых депозитов']].map(([name, n, of, what], i) => el('li', null, el('span', null, name), el('b', null, num(n)),
       el('div.t', null, el(`i${n ? '' : '.z'}`, {style: `width:${v ? Math.min(100, n * 100 / v) : 0}%`})),
       i > 0 && el('small', null, of ? `${pct(n, of)} ${what}` : 'на прошлом шаге пока никого')))),
-    el('p.note', null, 'Нажатия считает Метрика, регистрации и депозиты присылает 1win. Посты в Telegram ведут на ту же кнопку, поэтому нажатий может быть больше, чем визитов.')));
+    el('p.note', null, 'Нажатия считает Метрика, регистрации и депозиты присылает PARI постбеками. Бейслайн — игрок поставил от 500 ₽: за него PARI платит 5 500 ₽.')));
 };
 
 // Дзен: переходы на сайт — из Метрики (каждый час), подписчики и просмотры — из студии Дзена (раз в день, API у Дзена нет)
@@ -222,25 +229,27 @@ const SCREENS = {
     const ds = days(), m = money(ds), by = new Map();
     for (const d of ds) for (const [s, n] of Object.entries(D.go[d] || {})) by.set(s, (by.get(s) || 0) + n);
     const usd = usdDay;   // факт по токенам, а за дни до 01.12 — оценка
-    const cost = sum(ds.map(usd)), month = D.today.slice(0, 7), dep = D.pb.filter(p => DEP.test(p.ev) && !REG.test(p.ev));
+    const cost = sum(ds.map(usd)), month = D.today.slice(0, 7);
     return [wide(el('div.tiles', null,
       el('div.tile', null, el('span', null, 'Регистрации'), el('b', null, num(m.regs)), el('small', null, perName())),
-      el('div.tile', null, el('span', null, 'Депозиты'), el('b', null, num(m.deps)), el('small', null, m.users ? word(m.users, 'игрок', 'игрока', 'игроков') : perName())),
-      el('div.tile', null, el('span', null, 'Внесли денег'), el('b', null, usd(m.amt)), el('small', null, 'это депозиты, не твой доход')),
+      el('div.tile', null, el('span', null, 'Первые депозиты'), el('b', null, num(m.ftd)), el('small', null, `внесли ${rub(m.amt)}, это не твой доход`)),
+      el('div.tile', null, el('span', null, 'Заработано'), el('b', null, rub(m.base * CPA)), el('small', null, `бейслайн: ${word(m.base, 'игрок', 'игрока', 'игроков')} × 5 500 ₽`)),
       el('div.tile', null, el('span', null, 'Расход на ИИ'), el('b', null, '$' + cost.toFixed(2)),
         el('small', null, `за месяц ≈ $${sum(Object.keys(D.ai).filter(d => d.startsWith(month)).map(usd)).toFixed(2)}`)))),
       funnel(),
-      card('Откуда нажимают', `Кнопка 1win, ${perName()}.`, bars('go', [...by].sort((a, b) => b[1] - a[1]).map(([s, n]) => [label(s), n]),
+      card('Откуда нажимают', `Кнопки БК, ${perName()}.`, bars('go', [...by].sort((a, b) => b[1] - a[1]).map(([s, n]) => [label(s), n]),
         {gold: 1, empty: 'Читатели кнопку ещё не нажимали. Наши с тобой нажатия (Вьетнам) не считаются.'})),
-      card('Что принёс 1win', 'Регистрации и депозиты по мере прихода.', m.list.length
+      card('Что принёс PARI', 'Регистрации, депозиты и бейслайн по мере прихода — сразу и сообщением в боте.', m.list.length
         ? el('ul.rows', null, [...m.list].reverse().slice(0, all.pb ? 200 : 10).map(pbRow)) : el('p.zero', null, `Событий ${perName()} нет.`),
         m.list.length > 10 && !all.pb && el('button.more', {onclick: () => { all.pb = 1; draw(); }}, `Показать все (${m.list.length})`)),
-      wide(card('Депозиты по дням', 'Сумма пополнений игроков в долларах.', chart([{name: 'Депозиты, $', color: 'var(--s2)',
-        get: d => sum(dep.filter(p => mskDay(p.t) === d).map(p => p.amt))}], chartDays(), {label: 'Сумма депозитов по дням'}))),
+      wide(card('Игроки по дням', 'Регистрации и первые депозиты PARI.', chart([
+        {name: 'Регистрации', color: 'var(--s1)', get: d => D.pb.filter(p => mskDay(p.t) === d && REG.test(p.ev)).length},
+        {name: 'Первые депозиты', color: 'var(--s2)', get: d => D.pb.filter(p => mskDay(p.t) === d && FTD.test(p.ev)).length}],
+        chartDays(), {label: 'Регистрации и первые депозиты по дням'}))),
       card('Партнёрки', null, el('ul.rows', null, D.offers.map(([name, on]) => el(`li${on ? '.ok' : ''}`, null, el('i', null, on ? '✓' : '…'), el('b', null, name),
         el('em', null, on ? 'работает' : 'ждём'), el('small', null, on ? 'кнопки на сайте и в постах' : 'не подключена'))))),
-      card('Твой доход', 'Сколько начислено тебе, 1win показывает только в кабинете: сюда эта цифра не приходит.',
-        el('div.links', null, link('https://1win.partners/panel/dashboard', 'Кабинет 1win')))];
+      card('Твой доход', 'Здесь — оценка по бейслайнам. Точные начисления и выплаты — в кабинете PARI.',
+        el('div.links', null, link('https://pari.partnersget.com/statistics', 'Кабинет PARI')))];
   },
 
   traf() {
@@ -304,17 +313,17 @@ const SCREENS = {
     return [card('Здоровье', 'Время твоё, местное.', el('ul.rows', null,
         row(age < 130, 'Прогон', clock(D.at), 'каждый час в 7 минут'),
         row(D.site_at && Date.now() - Date.parse(D.site_at) < 8 * 36e5, 'Сайт обновлён', D.site_at ? when(D.site_at) : '—', `следующий раз ${when(D.next_site)}`),
-        row(!D.err.length, 'Источники', D.err.length ? 'есть сбой' : 'все ответили', D.err.length ? 'молчат: ' + D.err.join(', ') : `Метрика, Telegram, 1win`),
+        row(!D.err.length, 'Источники', D.err.length ? 'есть сбой' : 'все ответили', D.err.length ? 'молчат: ' + D.err.join(', ') : `Метрика, Telegram, PARI`),
         row(D.ping < 200, 'Очередь в поисковики', num(D.ping), 'изменившихся страниц, уйдут в следующий прогон'),
         row((D.ai[D.today] || 0) < 40, 'Разборов сегодня', `${D.ai[D.today] || 0} · $${usdDay(D.today).toFixed(2)}`, 'бюджет $1,43 в сутки, со сверкой фактов'),
       ...Object.keys(D.votes || {}).map(n => row(true, `«Сугроб», голоса за серию ${n}`, `А ${D.votes[n].a || 0} · Б ${D.votes[n].b || 0}`, 'люди без Вьетнама')))),
       card('Важные даты', null, el('ul.rows', null, todo.map(([d, name, small]) => el('li', null, el('i', {style: 'font-size:12px'}, left(d)), el('b', null, name), el('em', null, shortDay(d) + (d.slice(0, 4) !== D.today.slice(0, 4) ? d.slice(0, 4).replace('20', '.') : '')),
         el('small', null, `${left(d) ? 'через ' + word(left(d), 'день', 'дня', 'дней') : 'сегодня'} · ${small}`))))),
-      wide(card('Быстрый переход', null, el('div.links', null, [['https://homieclub.co/', 'Сайт'], [`https://t.me/${D.channel}`, 'Канал'], ['https://1win.partners/panel/dashboard', 'Кабинет 1win'],
+      wide(card('Быстрый переход', null, el('div.links', null, [['https://homieclub.co/', 'Сайт'], [`https://t.me/${D.channel}`, 'Канал'], ['https://pari.partnersget.com/statistics', 'Кабинет PARI'],
         ['https://metrika.yandex.ru/dashboard?id=114755429', 'Метрика'], ['https://webmaster.yandex.ru/site/https:homieclub.co:443/indexing/searchable/', 'Вебмастер'],
         ['https://search.google.com/search-console?resource_id=https%3A%2F%2Fhomieclub.co%2F', 'Google'], ['https://www.bing.com/webmasters/home', 'Bing'],
         ['https://dzen.ru/profile/editor/id/6b1120d3d225c80a2ee24932', 'Дзен'], ['https://github.com/paulferus-cmd/prognozist/actions', 'Прогоны']].map(([u, n]) => link(u, n))))),
-      wide(card('Что можно написать боту', null, el('ul.rows', null, [['/stats', 'прислать сводку текстом'], ['в поиске 12', 'записать, сколько страниц взял Яндекс'], ['ссылка 1win', 'заменить партнёрскую ссылку на сайте и в постах']].map(([a, b]) =>
+      wide(card('Что можно написать боту', null, el('ul.rows', null, [['/stats', 'прислать сводку текстом'], ['в поиске 12', 'записать, сколько страниц взял Яндекс']].map(([a, b]) =>
         el('li', null, el('i', null, '›'), el('b', null, a), el('em', null, ''), el('small', null, b)))), el('p.note', null, 'Бот читает сообщения раз в час.')))];
   },
 };
@@ -327,7 +336,7 @@ function open(t) { tab = t; all = {}; tg('web_app_trigger_haptic_feedback', {typ
 function head() {
   const age = Math.max(0, Math.round((Date.now() - Date.parse(D.at)) / 6e4)), ds = days(), m = money(ds);
   const old = D.site && D.site.at !== D.at;
-  const main = m.deps ? [num(m.deps), `${word(m.deps, 'депозит', 'депозита', 'депозитов').replace(/^\S+\s/, '')} ${perName()}`, `${word(m.regs, 'регистрация', 'регистрации', 'регистраций')}, из поиска ${word(search(ds), 'визит', 'визита', 'визитов')}`]
+  const main = m.ftd ? [num(m.ftd), `${word(m.ftd, 'первый депозит', 'первых депозита', 'первых депозитов').replace(/^\S+\s/, '')} ${perName()}`, `${word(m.regs, 'регистрация', 'регистрации', 'регистраций')}, из поиска ${word(search(ds), 'визит', 'визита', 'визитов')}`]
     : [num(search(ds)), `${word(search(ds), 'визит', 'визита', 'визитов').replace(/^\S+\s/, '')} из поиска ${perName()}`, null];
   const next = new Date(D.at); next.setMinutes(next.getMinutes() >= 7 ? 67 : 7, 0, 0);
   const fresh = el(`button.fresh${age > 190 ? '.bad' : age > 75 ? '.warn' : ''}`, {onclick: load, 'aria-label': 'Обновить'}, el('i'),
