@@ -223,6 +223,50 @@ background:#0b1136;box-shadow:0 20px 70px rgba(0,0,0,.75),inset 0 0 0 2px var(--
 .slip ul{list-style:none;margin:0 0 12px;padding:0;max-height:min(34vh,300px);overflow:auto}.slip li{display:flex;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid rgba(255,255,255,.1);font-size:15px;line-height:1.35}
 .slip li span{margin-right:auto}.slip li button{border:0;background:none;color:var(--dim);font-size:22px;line-height:1;cursor:pointer;padding:4px 8px}.slip li button:hover{color:var(--loss)}
 .slip .p p{font-size:14px;line-height:1.5;color:#c9d3f6;margin:0 0 12px}.slip .cta{display:block;text-align:center;font-size:27px;padding:16px}
+/* Легальные БК под вердиктом ИИ: карточка-баннер — маскот в стиле бренда (Flow), официальный логотип, кнопка в цвете бренда.
+   Футбол — мяч парит над ладонью, хоккей — шайба едет к крюку и улетает броском. Вся карточка — ссылка (большая цель для пальца). */
+.bk{margin:0 0 26px;background:var(--bowl);border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.bk-h{margin:0;padding:14px 20px 12px;color:var(--dim);font:700 15px/1.35 var(--body)}.bk-h b{color:var(--ink)}
+.bk-g{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px;padding:0 16px 16px}
+.bk-c{display:block;color:var(--ink);text-decoration:none;background:#07080d;border:1px solid color-mix(in srgb,var(--bk) 55%,transparent);border-radius:8px;
+overflow:hidden;transition:transform .25s,box-shadow .25s}
+.bk-c:hover{transform:translateY(-3px);box-shadow:0 14px 30px rgba(0,0,0,.5),0 0 24px -6px var(--bk)}
+.bk-art{position:relative;display:block;aspect-ratio:2/1;overflow:hidden;background:var(--bowl2)}
+.bk-in{position:absolute;left:0;right:0;top:50%;aspect-ratio:960/536;translate:0 -50%;container-type:inline-size}
+.bk-in>img:first-child{display:block;width:100%;height:100%}
+.bk-in::after{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,rgba(5,6,10,.95),rgba(5,6,10,.72) 32%,rgba(5,6,10,0) 60%)}
+.bk-ball,.bk-puck,.bk-glow{position:absolute;z-index:2;left:var(--x);top:var(--y);translate:-50% -50%}
+.bk-ball{width:11%;animation:bkbob .7s cubic-bezier(.25,.6,.45,1) infinite alternate,bkspin 2.2s linear infinite;filter:drop-shadow(0 8px 10px rgba(0,0,0,.55))}
+.bk-glow{width:20%;aspect-ratio:3;top:calc(var(--y) + 9%);background:radial-gradient(closest-side,var(--bk),transparent);mix-blend-mode:screen;
+animation:bkglow .7s cubic-bezier(.25,.6,.45,1) infinite alternate}
+.bk-puck{width:6%;animation:bkshot 3.6s cubic-bezier(.2,.75,.3,1) infinite;filter:drop-shadow(0 0 5px var(--bk)) drop-shadow(0 3px 3px rgba(0,0,0,.6))}
+@keyframes bkbob{to{translate:-50% -100%}}@keyframes bkspin{to{rotate:1turn}}@keyframes bkglow{to{opacity:.3;scale:.6}}
+@keyframes bkshot{0%{transform:translateX(-55cqw)}36%,62%{transform:none}67%{transform:translateX(1.2cqw)}80%,100%{transform:translate(-75cqw,-5cqw)}}
+.bk-t{position:absolute;inset:0;z-index:3;display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between;gap:6px;padding:14px 16px;width:58%}
+.bk-t .bk-l{height:24px;width:auto;max-width:100%}
+.bk-t b{font:800 15px/1.25 var(--body);text-shadow:0 1px 6px #000}
+.bk-n{justify-self:start;padding:5px 10px 4px;background:var(--bk);color:var(--bk-ink);font:900 24px/1 var(--cond);letter-spacing:.02em;text-transform:uppercase;
+clip-path:polygon(8px 0,100% 0,calc(100% - 8px) 100%,0 100%)}
+.bk-c .cta,.bkbar .cta{background:var(--bk);color:var(--bk-ink);white-space:nowrap}
+.bk-c .cta{font-size:22px;padding:11px 16px}
+.bk-i{display:inline-block;width:.95em;height:.95em;margin-left:.35em;vertical-align:-.12em;background:center/contain no-repeat;animation:bkroll 1.8s ease-in-out infinite}
+.bk-i.pk{width:1.15em;height:.75em;vertical-align:-.02em;animation:bkslide 1.8s ease-in-out infinite}
+@keyframes bkroll{0%,100%{transform:none}45%{transform:translateX(6px) rotate(220deg)}}@keyframes bkslide{0%,100%{transform:none}40%{transform:translateX(7px)}}
+.bk-c small,.bkbar small{display:block;color:var(--dim);font-size:11px;line-height:1.35}.bk-c small{padding:7px 12px 8px}
+.bk .warn{padding:12px 20px;font-size:15px}
+@media(max-width:560px){.bk-h{padding:12px 14px 10px}.bk-g{grid-template-columns:1fr;padding:0 10px 10px;gap:10px}.bk-t{padding:12px}
+.bk-c .cta{font-size:20px;padding:10px 13px}.bk-t .bk-l{height:20px}.bk .warn{padding:10px 14px;font-size:14px}}
+.bkbar{position:fixed;left:0;right:0;bottom:0;z-index:60;background:#0a1030;border-top:3px solid var(--bk);box-shadow:0 -12px 32px rgba(0,0,0,.55);
+transform:translateY(115%);transition:transform .4s cubic-bezier(.2,.9,.25,1.15)}
+.bkbar.on{transform:none}.bkbar[hidden]{display:none}
+.bkbar-i{display:grid;grid-template-columns:auto 1fr auto;gap:8px 10px;align-items:center;padding:9px 10px 6px 12px}
+.bkbar .bk-n{font-size:19px;padding:4px 8px 3px}.bkbar .bk-l{height:24px;width:auto}
+.bkbar span{font-size:13px;line-height:1.3;font-weight:700;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.bkbar .cta{grid-column:1/-1;grid-row:2;text-align:center;padding:12px;font-size:21px}.bkbar button{grid-column:3;grid-row:1}
+.bkbar button{background:none;border:0;color:var(--dim);font-size:26px;line-height:1;padding:4px;cursor:pointer}
+.bkbar small{padding:0 12px 5px;font-size:10px}.bkbar .warn{padding:6px 12px;font-size:11.5px}
+body.bkpad{padding-bottom:190px}
+@media(min-width:761px){.bkbar{display:none!important}body.bkpad{padding-bottom:0}}
 .hide{display:none!important}
 @media(max-width:760px){.go{font-size:21px;padding:13px 18px;margin-right:8px}.hero{padding-top:22px}.hero .top{grid-template-columns:1fr;min-height:0}.hero .copy{padding:8px 0 0}.hero .bot{width:min(84%,360px);margin:10px auto -8px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.deal{--ang:40deg}}

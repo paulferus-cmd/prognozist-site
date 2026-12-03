@@ -101,6 +101,24 @@
     });
   });
 
+  /* ── плашка БК на телефоне: выезжает, когда блок под прогнозом ушёл вверх; крестик — до конца визита ── */
+  var bar = document.querySelector('.bkbar'), bk = document.querySelector('.bk');
+  if (bar && bk && 'IntersectionObserver' in window) {
+    var shut = false;
+    try { shut = sessionStorage.getItem('bkbar') === '1'; } catch (e) {}
+    if (!shut) {
+      bar.hidden = false;
+      var show = function (on) { bar.classList.toggle('on', on); document.body.classList.toggle('bkpad', on); };
+      new IntersectionObserver(function (es) {
+        show(!shut && !es[0].isIntersecting && es[0].boundingClientRect.top < 0);
+      }).observe(bk);
+      bar.querySelector('button').addEventListener('click', function () {
+        shut = true; show(false);
+        try { sessionStorage.setItem('bkbar', '1'); } catch (e) {}
+      });
+    }
+  }
+
   /* ── экспресс: сколько событий, бонус букмекера и честный шанс по оценке ИИ ── */
   var KEY = 'slip', go = document.body.dataset.go, BON = { 5: 7, 6: 8, 7: 9, 8: 10, 9: 11, 10: 12 };
   var items = [];
