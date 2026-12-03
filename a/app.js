@@ -130,51 +130,6 @@
     }
   }
 
-  /* ── «пас и гол»: мяч ИИ летит от пасующей БК к бьющей и в ворота (при ничьей — в перчатки вратаря ИИ).
-     Точки — в % картинки; первая карточка зеркальная. Крутится, пока блок на экране ── */
-  $$('.bk-g.duo').forEach(function (g) {
-    var d = JSON.parse(g.dataset.duo), ins = $$('.bk-in', g), cards = $$('.bk-c', g), f = d.f;
-    var ball = g.querySelector('.bk-fly'), boom = g.querySelector('.bk-boom'), pk = ball.classList.contains('pk');
-    var T = 4800, live = false, anim = null;
-    if (calm || !ball.animate || ins.length < 2) return;
-    function pt(i, x, y) {
-      var r = ins[i].getBoundingClientRect(), o = g.getBoundingClientRect();
-      return [r.left - o.left + (i ? x : 100 - x) * r.width / 100, r.top - o.top + y * r.height / 100];
-    }
-    function run() {
-      anim = null;
-      if (!live) return;
-      var s = d.s, w = ins[0].offsetWidth, k = [], P = pt(1 - s, d.p[0], d.p[1]), F = pt(s, f[0], f[1]);
-      var end = d.save ? pt(s, f[6], f[7]) : pt(s, f[2], f[3]), C = d.save ? end : pt(s, f[4], f[5]);
-      var top = [(P[0] + F[0]) / 2, Math.min(P[1], F[1]) - Math.abs(F[0] - P[0]) * .15 - w * .03], dir = F[0] > P[0] ? 1 : -1;
-      function at(x, y, t, op, sc) {
-        k.push({ offset: t, opacity: op, transform: 'translate(' + x + 'px,' + y + 'px) translate(-50%,-50%) rotate(' + (pk ? 0 : t * 1800 * dir) + 'deg) scale(' + sc + ')' });
-      }
-      function arc(a, c, b, t0, t1, n, s0, s1) {
-        for (var i = 0; i <= n; i++) {
-          var t = i / n, u = 1 - t;
-          at(u * u * a[0] + 2 * t * u * c[0] + t * t * b[0], u * u * a[1] + 2 * t * u * c[1] + t * t * b[1], t0 + (t1 - t0) * t, 1, s0 + (s1 - s0) * t);
-        }
-      }
-      at(P[0], P[1], 0, 0, .6);
-      arc(P, top, F, .05, .3, 16, 1, 1);                  /* пас */
-      at(F[0], F[1], .34, 1, 1);                          /* приём */
-      arc(F, C, end, .35, .43, 8, 1, d.save ? .9 : .6);   /* удар */
-      if (d.save) { at(end[0], end[1], .5, 1, .9); at(end[0], end[1] + w * .1, .58, 0, .9); }
-      else at(end[0], end[1], .47, 0, .5);
-      at(end[0], end[1], 1, 0, .5);
-      ball.style.width = w * (pk ? .07 : .06) + 'px';
-      anim = ball.animate(k, T);
-      anim.onfinish = run;
-      if (d.save) return;
-      var B = [(F[0] + end[0]) / 2, end[1] - w * .1], b = 'translate(' + B[0] + 'px,' + B[1] + 'px) translate(-50%,-50%) ';
-      boom.animate([{ opacity: 0, transform: b + 'scale(.3)' }, { opacity: 1, transform: b + 'scale(1.15)', offset: .25 },
-        { opacity: 1, transform: b + 'scale(1)', offset: .75 }, { opacity: 0, transform: b + 'scale(1.1)' }], { duration: 1200, delay: T * .44 });
-      setTimeout(function () { cards[s].classList.add('hit'); setTimeout(function () { cards[s].classList.remove('hit'); }, 1000); }, T * .44);
-    }
-    new IntersectionObserver(function (es) { live = es[0].isIntersecting; if (live && !anim) run(); }, { threshold: .4 }).observe(g);
-  });
-
   /* ── экспресс: сколько событий, бонус букмекера и честный шанс по оценке ИИ ── */
   var KEY = 'slip', go = document.body.dataset.go, BON = { 5: 7, 6: 8, 7: 9, 8: 10, 9: 11, 10: 12 };
   var items = [];

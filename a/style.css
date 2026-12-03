@@ -259,8 +259,8 @@ background:#0b1136;box-shadow:0 20px 70px rgba(0,0,0,.75),inset 0 0 0 2px var(--
 .slip ul{list-style:none;margin:0 0 12px;padding:0;max-height:min(34vh,300px);overflow:auto}.slip li{display:flex;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid rgba(255,255,255,.1);font-size:15px;line-height:1.35}
 .slip li span{margin-right:auto}.slip li button{border:0;background:none;color:var(--dim);font-size:22px;line-height:1;cursor:pointer;padding:4px 8px}.slip li button:hover{color:var(--loss)}
 .slip .p p{font-size:14px;line-height:1.5;color:#c9d3f6;margin:0 0 12px}.slip .cta{display:block;text-align:center;font-size:27px;padding:16px}
-/* Легальные БК под вердиктом ИИ: карточка-баннер — маскот в стиле бренда (Flow), официальный логотип, кнопка в цвете бренда.
-   Футбол — мяч парит над ладонью, хоккей — шайба едет к крюку и улетает броском. Вся карточка — ссылка (большая цель для пальца). */
+/* Легальные БК под вердиктом ИИ: карточка-баннер — своя картинка бренда (Flow), официальный логотип, кнопка в стиле бренда.
+   Карточки разные по цвету, форме и движению (.b-<go>). Вся карточка — ссылка (большая цель для пальца). */
 .bk{margin:0 0 26px;background:var(--bowl);border:1px solid var(--line);border-radius:6px;overflow:hidden}
 .bk-h{margin:0;padding:14px 20px 12px;color:var(--dim);font:700 15px/1.35 var(--body)}.bk-h b{color:var(--ink)}
 .bk-g{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px;padding:0 16px 16px}
@@ -271,26 +271,35 @@ overflow:hidden;transition:transform .25s,box-shadow .25s}
 .bk-in{position:absolute;left:0;right:0;top:50%;aspect-ratio:960/536;translate:0 -50%;container-type:inline-size}
 .bk-in>img:first-child{display:block;width:100%;height:100%}
 .bk-in::after{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,rgba(5,6,10,.95),rgba(5,6,10,.72) 32%,rgba(5,6,10,0) 60%)}
-.bk-ball,.bk-puck,.bk-glow{position:absolute;z-index:2;left:var(--x);top:var(--y);translate:-50% -50%}
-.bk-ball{width:11%;animation:bkbob .7s cubic-bezier(.25,.6,.45,1) infinite alternate,bkspin 2.2s linear infinite;filter:drop-shadow(0 8px 10px rgba(0,0,0,.55))}
-.bk-glow{width:20%;aspect-ratio:3;top:calc(var(--y) + 9%);background:radial-gradient(closest-side,var(--bk),transparent);mix-blend-mode:screen;
-animation:bkglow .7s cubic-bezier(.25,.6,.45,1) infinite alternate}
-.bk-puck{width:6%;animation:bkshot 3.6s cubic-bezier(.2,.75,.3,1) infinite;filter:drop-shadow(0 0 5px var(--bk)) drop-shadow(0 3px 3px rgba(0,0,0,.6))}
-@keyframes bkbob{to{translate:-50% -100%}}@keyframes bkspin{to{rotate:1turn}}@keyframes bkglow{to{opacity:.3;scale:.6}}
-@keyframes bkshot{0%{transform:translateX(-55cqw)}36%,62%{transform:none}67%{transform:translateX(1.2cqw)}80%,100%{transform:translate(-75cqw,-5cqw)}}
+.bk-fx{position:absolute;z-index:2;pointer-events:none}
+/* Фонбет: красная карточка с белой диагональю, белая кнопка-параллелограмм, косой блик по всей карточке раз в 4 с */
+.b-fonbet .bk-in::after{background:linear-gradient(90deg,rgba(110,0,14,.85),rgba(110,0,14,.6) 40%,rgba(110,0,14,0) 64%)}
+.b-fonbet .bk-fx{inset:0;overflow:hidden}
+.b-fonbet .bk-fx::before{content:"";position:absolute;top:-30%;bottom:-30%;left:-30%;width:14%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.7) 50%,transparent);
+transform:skewX(-15deg);animation:bksweep 4s ease-in-out infinite}
+@keyframes bksweep{0%,50%{left:-30%}85%,100%{left:120%}}
+.bk-c.b-fonbet .cta{background:#fff;color:#E80024}.b-fonbet .cta::after{background:linear-gradient(90deg,transparent,rgba(232,0,36,.28),transparent)}
+/* Winline: чёрная студия, оранжевое кольцо «дышит» светом, кнопка-капсула как в их логотипе */
+.b-winline{border-color:rgba(255,106,19,.45)}
+.b-winline .bk-fx{left:var(--x);top:var(--y);width:48%;aspect-ratio:1;translate:-50% -50%;border-radius:50%;mix-blend-mode:screen;
+background:radial-gradient(closest-side,transparent 60%,rgba(255,106,19,.6) 76%,transparent);animation:bkring 2.4s ease-in-out infinite alternate}
+@keyframes bkring{from{opacity:.1;scale:.96}to{opacity:.85;scale:1.04}}
+.bk-c.b-winline .cta{clip-path:none;border-radius:999px;padding-left:22px;padding-right:22px}
+/* Мяч/шайба отдельной картинкой поверх фона без них (cqw — % ширины картинки): у Фонбета прилетает снизу по белой диагонали
+   и улетает вверх, у Winline мяч крутится в кольце, шайба вкатывается в кольцо по льду. Без анимации стоит на своём месте. */
+.bk-o{position:absolute;z-index:2;left:var(--x);top:var(--y);height:auto;translate:-50% -50%;pointer-events:none}
+.b-fonbet .bk-o{animation:bkfly 4s cubic-bezier(.2,.8,.3,1) infinite}
+.b-fonbet .bk-o.pk{animation-name:bkflyp}
+@keyframes bkfly{0%{opacity:0;transform:translate(-46cqw,48cqw) scale(.5) rotate(-220deg)}5%{opacity:1}24%{transform:none}
+80%{opacity:1;transform:translate(-.6cqw,.6cqw) rotate(30deg);animation-timing-function:cubic-bezier(.6,0,.9,.4)}90%,100%{opacity:0;transform:translate(34cqw,-36cqw) scale(1.25) rotate(140deg)}}
+@keyframes bkflyp{0%{opacity:0;transform:translate(-46cqw,48cqw) scale(.5)}5%{opacity:1}24%{transform:none}
+80%{opacity:1;transform:translate(-.6cqw,.6cqw);animation-timing-function:cubic-bezier(.6,0,.9,.4)}90%,100%{opacity:0;transform:translate(34cqw,-36cqw) scale(1.25)}}
+.b-winline .bk-o{animation:bkturn 9s linear infinite}@keyframes bkturn{to{rotate:1turn}}
+.b-winline .bk-o.pk{animation:bkin 4.5s cubic-bezier(.15,.7,.3,1) infinite}
+@keyframes bkin{0%{opacity:0;transform:translateX(-46cqw)}8%{opacity:1}32%{transform:translateX(.8cqw)}38%,86%{opacity:1;transform:none}96%,100%{opacity:0;transform:none}}
 .bk-t{position:absolute;inset:0;z-index:3;display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between;gap:6px;padding:14px 16px;width:58%}
 .bk-t .bk-l{height:24px;width:auto;max-width:100%}
-/* «пас и гол»: картинки нарисованы для правой карточки, левая зеркальная и с текстом справа; мяч ИИ летит поверх карточек */
-.bk-g.duo{position:relative}
-.duo .bk-c:first-child .bk-in{scale:-1 1}
-.duo .bk-c:first-child .bk-t{left:auto;align-items:flex-end;text-align:right}
-.bk-fly,.bk-boom{position:absolute;left:0;top:0;z-index:5;opacity:0;pointer-events:none}
-.bk-fly{width:24px;filter:drop-shadow(0 6px 8px rgba(0,0,0,.6))}
-.bk-boom{color:#fff;font:900 clamp(24px,4.4vw,44px)/1 var(--cond);letter-spacing:.04em;white-space:nowrap;
--webkit-text-stroke:1px var(--bk);text-shadow:0 0 14px var(--bk),0 0 28px var(--bk),0 3px 0 #000}
-.bk-c.hit .cta{animation:bkhit .45s 2}
-@keyframes bkhit{50%{transform:scale(1.07);box-shadow:0 0 0 6px color-mix(in srgb,var(--bk) 40%,transparent)}}
-.bk-t b{font:800 15px/1.25 var(--body);text-shadow:0 1px 6px #000}
+.bk-t b{font:800 17px/1.2 var(--body);text-shadow:0 1px 6px #000}
 .bk-n{justify-self:start;padding:5px 10px 4px;background:var(--bk);color:var(--bk-ink);font:900 24px/1 var(--cond);letter-spacing:.02em;text-transform:uppercase;
 clip-path:polygon(8px 0,100% 0,calc(100% - 8px) 100%,0 100%)}
 .bk-c .cta,.bkbar .cta{background:var(--bk);color:var(--bk-ink);white-space:nowrap}
