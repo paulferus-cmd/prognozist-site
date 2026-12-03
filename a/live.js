@@ -140,6 +140,7 @@
 
   /* немного своих правил: остальное — классы сайта (.arena .sc, .mc, .grid, .pk) и его переменные */
   var css = '.lvc[hidden],.live[hidden],.live-now[hidden]{display:none!important}.lvc .w span:last-child::after{content:none!important}' +
+    '.live h2 .live-dot,.live-now h2 .live-dot{width:.3em;height:.3em;margin-right:.35em;animation-duration:2s}' +
     '.lv-st{display:inline-flex;align-items:center;gap:6px;padding:5px 12px 4px;background:#e5322d;color:#fff;' +
     'font:900 var(--step-1,18px)/1 var(--cond,inherit);letter-spacing:.04em;clip-path:polygon(7px 0,100% 0,calc(100% - 7px) 100%,0 100%)}' +
     '.lv-st .live-dot{background:#fff;box-shadow:none;width:.45em;height:.45em}.lv-st.end{background:rgba(255,255,255,.16)}' +

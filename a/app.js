@@ -1,74 +1,8 @@
-/* Арена (шансы как два луча), отсчёт до матча, фильтры, экспресс. Без библиотек; без JS страница полностью читается. */
+/* Отсчёт до матча, фильтры, экспресс. Без библиотек; без JS страница полностью читается. */
 (function () {
   'use strict';
   var calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
   var $$ = function (s, r) { return [].slice.call((r || document).querySelectorAll(s)); };
-
-  /* ── арена: свет каждой команды идёт до своей границы, между границами — ничья ── */
-  function arena(el) {
-    var cv = document.createElement('canvas'), g = cv.getContext('2d');
-    if (!g) return;
-    el.insertBefore(cv, el.firstChild);
-    cv.setAttribute('aria-hidden', 'true');
-    var H = +el.dataset.h / 100, A = +el.dataset.a / 100, c1 = el.dataset.c1, c2 = el.dataset.c2;
-    var W, T, parts = [], t0 = 0, raf = 0, live = false;
-    function size() {
-      var k = Math.min(devicePixelRatio || 1, 1.5);
-      W = el.clientWidth; T = el.clientHeight;
-      cv.width = W * k; cv.height = T * k; g.setTransform(k, 0, 0, k, 0, 0);
-    }
-    function spawn(p) {
-      p.l = Math.random() < H / (H + A); p.x = p.l ? -Math.random() * 60 : W + Math.random() * 60;
-      p.y = T * (.12 + Math.random() * .86); p.v = (1.1 + Math.random() * 2.8) * (p.y / T + .35); p.s = .8 + Math.random() * 2; p.b = 0;
-      return p;
-    }
-    function seam(x, side, t) {
-      var grad = g.createLinearGradient(x - 70, 0, x + 70, 0), c = side ? c1 : c2, y;
-      grad.addColorStop(0, 'transparent'); grad.addColorStop(.5, c); grad.addColorStop(1, 'transparent');
-      g.globalAlpha = .55 + .2 * Math.sin(t / 420 + side); g.fillStyle = grad; g.fillRect(x - 70, 0, 140, T);
-      var ln = g.createLinearGradient(0, 0, 0, T); /* у текста граница почти гаснет, чтобы не мешать читать */
-      [[0, 1], [.14, .8], [.3, .12], [.82, .12], [.92, .8], [1, 1]].forEach(function (q) { ln.addColorStop(q[0], 'rgba(255,255,255,' + q[1] + ')'); });
-      g.globalAlpha = .9; g.strokeStyle = ln; g.lineWidth = 1.6; g.shadowColor = c; g.shadowBlur = 22; g.beginPath();
-      for (y = 0; y <= T; y += 10) {
-        var dx = Math.sin(y / 31 + t / 260 + side * 2) * 5 + Math.sin(y / 11 - t / 170) * 2.4;
-        if (y) g.lineTo(x + dx, y); else g.moveTo(x + dx, y);
-      }
-      g.stroke(); g.shadowBlur = 0;
-    }
-    function frame(t) {
-      t0 = t0 || t;
-      var k = Math.min((t - t0) / 1500, 1), e = 1 - Math.pow(1 - k, 4);
-      if (calm) e = k = 1;
-      var x1 = W * (.5 + (H - .5) * e), x2 = W * (.5 + (.5 - A) * e);
-      g.clearRect(0, 0, W, T); g.globalCompositeOperation = 'lighter';
-      [[0, x1, c1], [W, x2, c2]].forEach(function (q) {
-        var gr = g.createLinearGradient(q[0], 0, q[1], 0);
-        gr.addColorStop(0, q[2]); gr.addColorStop(1, 'transparent');
-        g.globalAlpha = .42; g.fillStyle = gr; g.fillRect(Math.min(q[0], q[1]), 0, Math.abs(q[1] - q[0]), T);
-      });
-      seam(x1, 1, t); seam(x2, 0, t);
-      parts.forEach(function (p) {
-        var lim = p.l ? x1 : x2;
-        if (p.b) { p.b -= .05; g.globalAlpha = Math.max(p.b, 0); g.fillStyle = '#fff'; g.beginPath(); g.arc(p.x, p.y, p.s * (2.4 - p.b), 0, 7); g.fill(); if (p.b <= 0) spawn(p); return; }
-        p.x += p.l ? p.v : -p.v;
-        if (p.l ? p.x >= lim : p.x <= lim) { p.b = 1; p.x = lim; }
-        g.globalAlpha = .8; g.strokeStyle = p.l ? c1 : c2; g.lineWidth = p.s; g.beginPath(); g.moveTo(p.x, p.y); g.lineTo(p.x - (p.l ? 1 : -1) * p.v * 7, p.y); g.stroke();
-      });
-      g.globalAlpha = 1;
-      raf = live && !calm ? requestAnimationFrame(frame) : 0;
-    }
-    size();
-    for (var i = 0, n = W < 640 ? 46 : 110; i < n; i++) { var p = spawn({}); p.x = p.l ? Math.random() * W * H : W - Math.random() * W * A; parts.push(p); }
-    addEventListener('resize', size);
-    new IntersectionObserver(function (es) {
-      live = es[0].isIntersecting;
-      if (live && !raf) raf = requestAnimationFrame(frame);
-    }).observe(el);
-    document.addEventListener('visibilitychange', function () {
-      if (document.hidden) { cancelAnimationFrame(raf); raf = 0; } else if (live && !raf) raf = requestAnimationFrame(frame);
-    });
-  }
-  $$('.arena').forEach(arena);
 
   /* ── отсчёт до матча ── */
   function two(n) { return (n < 10 ? '0' : '') + n; }
@@ -77,7 +11,7 @@
       var s = Math.floor(+el.dataset.k - Date.now() / 1000);
       if (s <= 0) { el.textContent = s > -7200 ? 'матч идёт' : 'матч завершён'; return; }
       var d = Math.floor(s / 86400), h = Math.floor(s % 86400 / 3600);
-      el.textContent = d ? d + ' д ' + two(h) + ' ч ' + two(Math.floor(s % 3600 / 60)) + ' мин' : two(h) + ':' + two(Math.floor(s % 3600 / 60)) + ':' + two(s % 60);
+      el.textContent = 'до начала ' + (d ? d + ' д ' + h + ' ч' : two(h) + ':' + two(Math.floor(s % 3600 / 60)) + ':' + two(s % 60));
     });
   }
   tick(); setInterval(tick, 1000);
