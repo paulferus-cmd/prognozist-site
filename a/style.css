@@ -95,6 +95,12 @@ radial-gradient(60% 90% at 100% 50%,color-mix(in srgb,var(--c2) 62%,transparent)
 .pick{display:grid;grid-template-columns:1fr auto;gap:6px 22px;align-items:center;padding:22px 26px;margin:0 0 22px;border-left:6px solid var(--gold);
 background:linear-gradient(100deg,rgba(255,207,92,.17),rgba(20,29,72,.55) 55%)}
 .pick b{font:900 clamp(30px,4.6vw,44px)/1 var(--cond)}.pick p{margin:0;color:#d8dff8;grid-column:1/-1}
+.pick .of10{color:var(--dim);font-size:15px}.pick .odl{color:var(--dim);font-size:14px}
+/* форма кружками под командой: старые слева, последний матч справа */
+.fc{display:flex;gap:3px;justify-content:center;margin-top:6px}
+.fc i{width:20px;height:20px;display:grid;place-items:center;border-radius:4px;font:900 14px/1 var(--cond);font-style:normal;color:#03160d}
+.fc .w{background:var(--win)}.fc .d{background:#8e9ac4}.fc .l{background:var(--loss)}
+@media(max-width:640px){.fc{gap:2px}.fc i{width:17px;height:17px;font-size:12px}}
 .add{cursor:pointer;border:0;padding:13px 22px;font:900 21px/1 var(--cond);color:#191002;background:var(--gold);
 clip-path:polygon(10px 0,100% 0,calc(100% - 10px) 100%,0 100%);transition:background .2s}
 .add:hover{background:#ffe09a}.add[aria-pressed=true]{background:var(--win);color:#03160d}
@@ -182,6 +188,36 @@ background:linear-gradient(100deg,#0e6fb0,#13256b);border-radius:4px 24px 4px 24
 .r-{flex:none;width:28px;height:28px;display:grid;place-items:center;font:900 18px/1 var(--cond);font-style:normal;color:#03160d;clip-path:polygon(5px 0,100% 0,calc(100% - 5px) 100%,0 100%)}
 .r-.w{background:var(--win)}.r-.d{background:#8e9ac4}.r-.l{background:var(--loss)}
 .h2h{padding:8px 22px;background:var(--bowl);border-radius:4px 20px 4px 20px}.h2h li span:first-child{color:var(--dim);flex:none;width:92px}
+/* разбор (03.12.2026): заголовок-мысль, лид, карточки-факты, полоски сравнения, части с подзаголовками, риск */
+.story{max-width:760px}
+.kick{margin:56px 0 8px;color:var(--gold);font:800 14px/1 var(--body);letter-spacing:.14em;text-transform:uppercase}
+.story h2{margin-top:0}
+.lede{font-size:19px;line-height:1.55;color:#e4e9ff;padding-left:16px;border-left:3px solid var(--gold)}
+.story p b{color:var(--ink);font-weight:800}
+.story h3{margin:32px 0 8px;font-size:28px}
+.facts{list-style:none;padding:0;margin:22px 0;display:grid;gap:10px}
+.facts li{display:grid;grid-template-columns:minmax(0,12em) 1fr;gap:4px 16px;align-items:center;padding:14px 18px;background:var(--bowl);border-radius:4px 18px 4px 18px}
+.facts b{font:900 27px/1 var(--cond);color:var(--gold)}.facts span{font-size:15px;line-height:1.45;color:#d8dff8}
+@media(max-width:560px){.facts li{grid-template-columns:1fr}}
+.cmp{margin:24px 0 6px;padding:14px 18px 10px;background:var(--bowl);border-radius:4px 18px 4px 18px}
+.cmp p{display:flex;justify-content:space-between;gap:12px;margin:0 0 4px;font:900 20px/1.1 var(--cond)}
+.cmp p span:first-child{color:var(--c1)}.cmp p span:last-child{color:var(--c2);text-align:right}
+.cmp div{display:grid;grid-template-columns:2em 1fr 1fr 2em;align-items:center;gap:3px 6px;padding:6px 0}
+.cmp em{grid-column:1/-1;text-align:center;font-style:normal;font-size:13px;line-height:1.2;color:var(--dim)}
+.cmp div b{font:900 23px/1 var(--cond);font-variant-numeric:tabular-nums}.cmp div b:last-child{text-align:right}
+.cmp .bl,.cmp .br{display:flex;height:10px;background:rgba(255,255,255,.07)}
+.cmp .bl{justify-content:flex-end;border-radius:5px 0 0 5px}.cmp .br{border-radius:0 5px 5px 0}
+.cmp .bl i{background:var(--c1);border-radius:5px 0 0 5px}.cmp .br i{background:var(--c2);border-radius:0 5px 5px 0}
+.risk{margin:28px 0 0;padding:14px 18px;border-left:3px solid var(--loss);background:rgba(255,93,115,.08);font-size:16px;color:#d8dff8}
+.story .risk b{color:#ff8a9b}
+.story~.bk{margin-top:48px}
+/* справка свёрнута: заголовок — кнопка */
+details.more{margin:56px 0 0}details.more>summary{list-style:none;cursor:pointer;display:flex;align-items:baseline;gap:14px}
+details.more>summary::-webkit-details-marker{display:none}
+details.more>summary h2{margin:0}details.more>summary span{color:var(--dim);font-size:15px}
+details.more>summary::after{content:"+";margin-left:auto;font:900 34px/1 var(--cond);color:var(--gold)}
+details.more[open]>summary::after{content:"−"}details.more[open]>summary{margin-bottom:18px}
+.odds.scores{margin:0 0 10px}.odds.scores span{color:var(--dim)}.odds.scores b{color:var(--gold)}
 .tw{overflow-x:auto;background:var(--bowl);border-radius:4px 20px 4px 20px}.tb{width:100%;border-collapse:collapse;font-size:15px}
 .tb th,.tb td{padding:12px 14px;text-align:left;border-bottom:1px solid rgba(255,255,255,.08)}.tb tr:last-child td{border:0}.tb th{color:var(--dim);font-weight:500}
 .tb td:nth-child(2){font:900 24px/1 var(--cond)}
@@ -244,6 +280,16 @@ animation:bkglow .7s cubic-bezier(.25,.6,.45,1) infinite alternate}
 @keyframes bkshot{0%{transform:translateX(-55cqw)}36%,62%{transform:none}67%{transform:translateX(1.2cqw)}80%,100%{transform:translate(-75cqw,-5cqw)}}
 .bk-t{position:absolute;inset:0;z-index:3;display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between;gap:6px;padding:14px 16px;width:58%}
 .bk-t .bk-l{height:24px;width:auto;max-width:100%}
+/* «пас и гол»: картинки нарисованы для правой карточки, левая зеркальная и с текстом справа; мяч ИИ летит поверх карточек */
+.bk-g.duo{position:relative}
+.duo .bk-c:first-child .bk-in{scale:-1 1}
+.duo .bk-c:first-child .bk-t{left:auto;align-items:flex-end;text-align:right}
+.bk-fly,.bk-boom{position:absolute;left:0;top:0;z-index:5;opacity:0;pointer-events:none}
+.bk-fly{width:24px;filter:drop-shadow(0 6px 8px rgba(0,0,0,.6))}
+.bk-boom{color:#fff;font:900 clamp(24px,4.4vw,44px)/1 var(--cond);letter-spacing:.04em;white-space:nowrap;
+-webkit-text-stroke:1px var(--bk);text-shadow:0 0 14px var(--bk),0 0 28px var(--bk),0 3px 0 #000}
+.bk-c.hit .cta{animation:bkhit .45s 2}
+@keyframes bkhit{50%{transform:scale(1.07);box-shadow:0 0 0 6px color-mix(in srgb,var(--bk) 40%,transparent)}}
 .bk-t b{font:800 15px/1.25 var(--body);text-shadow:0 1px 6px #000}
 .bk-n{justify-self:start;padding:5px 10px 4px;background:var(--bk);color:var(--bk-ink);font:900 24px/1 var(--cond);letter-spacing:.02em;text-transform:uppercase;
 clip-path:polygon(8px 0,100% 0,calc(100% - 8px) 100%,0 100%)}
