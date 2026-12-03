@@ -232,20 +232,45 @@ details.more[open]>summary::after{content:"−"}details.more[open]>summary{margi
 .lead.wide{max-width:60ch}main>p:not([class]),main>.note{max-width:68ch}/* строка ≤ ~80 знаков */
 .note{color:var(--dim);font-size:var(--step--1);margin:12px 0 0}
 .tb a{color:var(--ink);text-decoration:none}.tb a:hover{text-decoration:underline}.tb tr.me td{background:rgba(245,245,240,.08)}
-.tb.ms td:nth-child(2){font:inherit}.tb.ms td:first-child a{font:800 var(--step-0)/1.25 var(--body);display:block;padding:10px 0;margin:-10px 0}.tb.ms small{color:var(--dim);font-size:var(--step--1)}
-.tb.ms td b{font:900 var(--step-2)/1 var(--cond);color:#fff}.legs li{display:grid;gap:4px 16px;align-items:center}.legs b{margin:0}.why.legs{grid-template-columns:1fr;max-width:760px;margin:0 0 18px}
 .why{list-style:none;margin:0;padding:0;display:grid;gap:2px 34px;grid-template-columns:repeat(auto-fit,minmax(min(420px,100%),1fr))}
-.why li{padding:16px 0;border-bottom:1px solid var(--line)}.why li>a,.legs div>a{font:800 var(--step-1)/1.2 var(--body);color:var(--ink);text-decoration:none;display:block;padding:9px 0;margin:-9px 0}
-.why li>a:hover,.legs div>a:hover{text-decoration:underline}.why small{color:var(--dim);font-size:var(--step--1);display:block}
-.why b{justify-self:start;width:fit-content;margin:8px 0 6px;padding:4px 22px 4px 10px;background:var(--chan);color:var(--plate-ink);clip-path:var(--cut);display:block}
+.why li{padding:16px 0;border-bottom:1px solid var(--line)}.why li>a{font:800 var(--step-1)/1.2 var(--body);color:var(--ink);text-decoration:none;display:block;padding:9px 0;margin:-9px 0}
+.why li>a:hover{text-decoration:underline}.why small{color:var(--dim);font-size:var(--step--1);display:block}
+/* выбор ИИ в списке причин — жёлтым словом, без плашки: плашка в каждой строке превращала страницу в жёлтую стену */
+.why b{display:block;margin:8px 0 4px;color:var(--chan);font:800 var(--step-0)/1.3 var(--body)}
 .why p{margin:0;color:var(--soft);font-size:var(--step-0);line-height:1.5}
+/* Экспресс купоном: событие строкой с язычком цвета выбранной команды, внизу жёлтая плашка — общий шанс и кф */
+.xps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(440px,100%),1fr));gap:0 32px;align-items:start}
+.xp{margin:0 0 var(--space-s);box-shadow:8px 8px 0 #000}
+.xp ul{list-style:none;margin:0;padding:0;display:grid;gap:2px;background:#000}
+.xp li{display:grid;grid-template-columns:6px minmax(0,1fr);background:var(--bowl)}
+.xp li::before{content:"";grid-row:1/3;background:var(--c)}
+.xp a{grid-column:2;display:block;padding:11px 16px 4px;color:#fff;text-decoration:none}
+.xp a small{display:block;color:var(--dim);font-size:var(--step--1)}
+.xp a b{display:block;font:800 var(--step-1)/1.2 var(--body)}.xp a:hover b{text-decoration:underline}
+.xp li p{grid-column:2;display:flex;align-items:baseline;gap:4px 14px;margin:0;padding:2px 16px 12px}
+.xp li p span{flex:1;color:var(--soft);font-weight:700}
+.xp li p b{font:900 var(--step-4)/1 var(--cond);color:#fff;font-variant-numeric:tabular-nums}
+.xp li p em{min-width:4.4em;text-align:right;font-style:normal;font-weight:700;color:var(--soft);font-variant-numeric:tabular-nums}
+.xp-s{display:grid;grid-template-columns:1fr auto;gap:4px 16px;align-items:baseline;padding:14px 16px 12px;background:var(--chan);color:var(--plate-ink)}
+.xp-s p{display:contents}.xp-s span{font:900 var(--step-0)/1.25 var(--head)}
+.xp-s b{font:900 var(--step-5)/1 var(--cond);text-align:right;font-variant-numeric:tabular-nums}.xp-s small{grid-column:1/-1;font-size:var(--step--1);font-weight:700}
+/* Тоталы и точный счёт: матчи по дням, у каждого три цифры чёрными плашками — табло статистики вместо таблицы */
+.st-d{width:fit-content;margin:var(--space-m) 0 14px;padding:6px 28px 6px 12px;background:var(--plate);color:var(--plate-ink);font:900 var(--step-1)/1.15 var(--head);clip-path:var(--cut)}/* день — титром, как в эфире */
+.st{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(440px,100%),1fr));gap:16px 18px}
+.st li{display:grid;background:var(--bowl);box-shadow:6px 6px 0 #000}
+.st-m{display:block;padding:10px 14px 8px;color:#fff;text-decoration:none}
+.st-m b{display:block;font:800 var(--step-1)/1.2 var(--body)}.st-m:hover b{text-decoration:underline}
+.st-m small{display:block;margin-top:2px;color:var(--dim);font-size:var(--step--1)}
+.st dl{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.2fr) minmax(0,.9fr);gap:2px;margin:0;background:var(--bowl)}
+.st dl div{padding:7px 10px 8px;background:#000}
+.st dt{color:var(--dim);font-size:var(--step--1);line-height:1.2}
+.st dd{margin:3px 0 0;white-space:nowrap;font:900 var(--step-2)/1.05 var(--cond);color:#fff;font-variant-numeric:tabular-nums}.st dd b{font-weight:900}.st dd small{margin-left:.4em;font:700 var(--step--1)/1 var(--body);color:var(--soft)}/* счёт крупно, вероятность мельче: «1:1 12%» сливалось */
 p>a+small{color:var(--dim);font-size:var(--step--1);margin-left:6px}
 .pc-card{display:block;width:100%;max-width:720px;height:auto;margin:var(--space-l-xl) 0 0}
 .mc.live .w span:last-child::after{content:" · матч начался";color:#ff3b30;font-weight:800}
 /* предупреждение о зависимости: не меньше 7% площади рекламы (ч. 1.1 ст. 27 закона о рекламе) */
 .warn{grid-column:1/-1;margin:0!important;display:grid;place-items:center;text-align:center;background:var(--plate);color:var(--plate-ink)!important;font:800 clamp(15px,2vw,19px)/1.25 var(--body)}
 .fl{display:flex;flex-wrap:wrap;gap:0 18px;margin:0 0 18px}.fl a{display:inline-block;padding:10px 0;color:var(--ink);font-size:var(--step--1)}
-@media(max-width:640px){.tb.ms th,.tb.ms td{padding:10px 6px}}
 footer{max-width:1080px;margin:var(--space-l-xl) auto 0;padding:22px 16px 120px;color:var(--dim);font-size:var(--step--1);border-top:1px solid var(--line)}
 /* Легальные БК под вердиктом ИИ: карточка-баннер — своя картинка бренда (Flow), официальный логотип, кнопка в стиле бренда.
    Карточки разные по цвету, форме и движению (.b-<go>). Вся карточка — ссылка (большая цель для пальца).
