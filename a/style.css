@@ -132,6 +132,7 @@ background:var(--chan);color:var(--plate-ink);font:800 var(--step-1)/1.2 var(--b
 .pick p{margin:0;max-width:66ch}
 .pick .of10,.pick .odl{color:var(--dim);font-size:var(--step--1)}
 .eve{margin:0 0 var(--space-m);padding:14px 20px;background:var(--bowl);border:1px solid var(--line)}.eve b{font:800 var(--step-1)/1.2 var(--body)}.eve p{margin:6px 0 0;color:var(--soft)}
+.dy ol{list-style:none;margin:0 0 var(--space-m);padding:0;border-left:3px solid var(--gold)}.dy li{padding:10px 0 10px 16px}.dy li+li{border-top:1px solid var(--line)}.dy time{display:block;font:800 var(--step--1)/1.2 var(--body);color:var(--gold)}.dy p{margin:4px 0 0;color:var(--soft)}.dy .fx{color:var(--ink)}.dy a{color:var(--ink)}
 /* форма отметками: старые слева, последний матч справа */
 .fc{display:flex;gap:3px;justify-content:center;margin-top:6px}
 .fc i{width:22px;height:22px;display:grid;place-items:center;font:800 13px/1 var(--body);font-style:normal;color:var(--plate-ink)}
