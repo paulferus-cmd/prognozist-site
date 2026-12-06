@@ -407,3 +407,9 @@ body.bkpad{padding-bottom:140px}
 /* «Эфир» поверх общих блоков: рамка БК — без скругления, плашка БК на телефоне — графитовая */
 .bk{border-radius:0}.bkbar{background:#0d0f13}
 .hero h1,.mt h1,.brand,.side b,.pick b,.arena .ap,.mc .pk,.mc .nm,.factors li,.go,a.tg,.cta-tg,.why b,.np-l .go-m,.sub b{font-family:var(--head);font-weight:900}
+/* строка БК у выбора ИИ (06.12.2026): предложение прямо у вывода, в цвете бренда */
+.pbk{display:grid;gap:6px;max-width:66ch}
+.pbk a{justify-self:start;display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 14px;padding:12px 34px 12px 14px;background:var(--bk);color:var(--bk-ink);text-decoration:none;clip-path:var(--cut)}
+.pbk a:hover,.pbk a:focus-visible{filter:brightness(1.1)}
+.pbk-t{font-family:var(--head);font-weight:900}
+.pbk a span+span{font-size:var(--step--1);font-weight:600}

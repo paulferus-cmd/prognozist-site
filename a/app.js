@@ -30,6 +30,20 @@
     $$('details.more').forEach(function (d) { d.addEventListener('toggle', function () { if (d.open) goal('spravka'); }, { once: true }); });
   }
 
+  /* ── нажатие на БК — цель betclick ещё на нашей странице: /go/ уводит через 0,4 с, и Метрика на телефоне не всегда успевает
+     засчитать переход (06.12.2026: 0 переходов на 18 показов карточки). Место — из метки: web, webbar, webpick ── */
+  if (ym) {
+    $$('a[href*="/go/"]').forEach(function (a) {
+      a.addEventListener('click', function (ev) {
+        if (!window.ym || ev.defaultPrevented || ev.button || ev.ctrlKey || ev.metaKey || ev.shiftKey || ev.altKey) return;
+        ev.preventDefault();
+        var done = false, go = function () { if (!done) { done = true; location.href = a.href; } };
+        setTimeout(go, 600);  // Метрика не ответила — уходим всё равно, переход важнее замера
+        window.ym(ym, 'reachGoal', 'betclick', { place: (/[?&]s=([a-z]+)_/.exec(a.href) || [])[1] || '' }, go);
+      });
+    });
+  }
+
   /* ── фильтр по лиге ── */
   $$('.flt').forEach(function (f) {
     f.addEventListener('click', function (e) {
