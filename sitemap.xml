@@ -20,7 +20,7 @@
   <url><loc>https://homieclub.co/komanda/rostov/</loc><lastmod>2026-12-07T00:14+03:00</lastmod><priority>0.5</priority></url>
   <url><loc>https://homieclub.co/komanda/krasnodar/</loc><lastmod>2026-12-07T00:14+03:00</lastmod><priority>0.5</priority></url>
   <url><loc>https://homieclub.co/komanda/krylia-sovetov/</loc><lastmod>2026-12-07T00:14+03:00</lastmod><priority>0.5</priority></url>
-  <url><loc>https://homieclub.co/komanda/dinamo-moscow/</loc><lastmod>2026-12-07T14:07+03:00</lastmod><priority>0.5</priority></url>
+  <url><loc>https://homieclub.co/komanda/dinamo-moscow/</loc><lastmod>2026-12-07T17:07+03:00</lastmod><priority>0.5</priority></url>
   <url><loc>https://homieclub.co/komanda/lokomotiv-moscow/</loc><lastmod>2026-12-07T00:14+03:00</lastmod><priority>0.5</priority></url>
   <url><loc>https://homieclub.co/komanda/dynamo-makhachkala/</loc><lastmod>2026-12-06T18:13+03:00</lastmod><priority>0.5</priority></url>
   <url><loc>https://homieclub.co/komanda/everton/</loc><lastmod>2026-12-07T15:05+03:00</lastmod><priority>0.5</priority></url>
@@ -64,7 +64,7 @@
   <url><loc>https://homieclub.co/komanda/aj-auxerre/</loc><lastmod>2026-12-07T15:05+03:00</lastmod><priority>0.5</priority></url>
   <url><loc>https://homieclub.co/komanda/marseille/</loc><lastmod>2026-12-07T15:05+03:00</lastmod><priority>0.5</priority></url>
   <url><loc>https://homieclub.co/komanda/fakel-voronezh/</loc><lastmod>2026-12-06T18:13+03:00</lastmod><priority>0.5</priority></url>
-  <url><loc>https://homieclub.co/komanda/spartak-moscow/</loc><lastmod>2026-12-07T14:07+03:00</lastmod><priority>0.5</priority></url>
+  <url><loc>https://homieclub.co/komanda/spartak-moscow/</loc><lastmod>2026-12-07T17:07+03:00</lastmod><priority>0.5</priority></url>
   <url><loc>https://homieclub.co/komanda/coventry-city/</loc><lastmod>2026-12-07T15:05+03:00</lastmod><priority>0.5</priority></url>
   <url><loc>https://homieclub.co/komanda/ipswich-town/</loc><lastmod>2026-12-07T15:05+03:00</lastmod><priority>0.5</priority></url>
   <url><loc>https://homieclub.co/komanda/espanyol/</loc><lastmod>2026-12-07T06:15+03:00</lastmod><priority>0.5</priority></url>
@@ -248,16 +248,14 @@
   <url><loc>https://homieclub.co/prognoz-total/</loc><lastmod>2026-12-07T12:12+03:00</lastmod><priority>0.9</priority></url>
   <url><loc>https://homieclub.co/tochnyj-schet/</loc><lastmod>2026-12-07T15:05+03:00</lastmod><priority>0.9</priority></url>
   <url><loc>https://homieclub.co/ii-prognozy/</loc><lastmod>2026-12-07T12:12+03:00</lastmod><priority>0.9</priority></url>
-  <url><loc>https://homieclub.co/novosti-sporta/</loc><lastmod>2026-12-07T14:07+03:00</lastmod><priority>0.9</priority></url>
+  <url><loc>https://homieclub.co/novosti-sporta/</loc><lastmod>2026-12-07T17:07+03:00</lastmod><priority>0.9</priority></url>
   <url><loc>https://homieclub.co/</loc><lastmod>2026-12-07T15:05+03:00</lastmod><priority>1.0</priority></url>
   <url><loc>https://homieclub.co/o-proekte/</loc><lastmod>2026-12-05T12:11+03:00</lastmod><priority>0.9</priority></url>
-  <url><loc>https://homieclub.co/rodina-moscow-cska-moscow-prognoz-2026-12-05/</loc><lastmod>2026-12-05T20:09+03:00</lastmod><priority>0.3</priority></url>
   <url><loc>https://homieclub.co/zenit-st-petersburg-fc-baltika-kaliningrad-prognoz-2026-12-05/</loc><lastmod>2026-12-05T20:09+03:00</lastmod><priority>0.3</priority></url>
   <url><loc>https://homieclub.co/akhmat-grozny-lokomotiv-moscow-prognoz-2026-12-05/</loc><lastmod>2026-12-06T00:15+03:00</lastmod><priority>0.3</priority></url>
   <url><loc>https://homieclub.co/fakel-voronezh-rostov-prognoz-2026-12-06/</loc><lastmod>2026-12-06T18:13+03:00</lastmod><priority>0.3</priority></url>
   <url><loc>https://homieclub.co/spartak-moscow-dinamo-moscow-prognoz-2026-12-06/</loc><lastmod>2026-12-07T00:14+03:00</lastmod><priority>0.3</priority></url>
   <url><loc>https://homieclub.co/krasnodar-rubin-kazan-prognoz-2026-12-06/</loc><lastmod>2026-12-07T00:14+03:00</lastmod><priority>0.3</priority></url>
-  <url><loc>https://homieclub.co/chelsea-liverpool-prognoz-2026-12-05/</loc><lastmod>2026-12-06T00:15+03:00</lastmod><priority>0.3</priority></url>
   <url><loc>https://homieclub.co/afc-bournemouth-hull-city-prognoz-2026-12-05/</loc><lastmod>2026-12-06T18:13+03:00</lastmod><priority>0.3</priority></url>
   <url><loc>https://homieclub.co/aston-villa-crystal-palace-prognoz-2026-12-05/</loc><lastmod>2026-12-07T00:14+03:00</lastmod><priority>0.3</priority></url>
   <url><loc>https://homieclub.co/leeds-united-ipswich-town-prognoz-2026-12-05/</loc><lastmod>2026-12-06T00:15+03:00</lastmod><priority>0.3</priority></url>
@@ -267,7 +265,6 @@
   <url><loc>https://homieclub.co/everton-fulham-prognoz-2026-12-06/</loc><lastmod>2026-12-07T00:14+03:00</lastmod><priority>0.3</priority></url>
   <url><loc>https://homieclub.co/newcastle-united-sunderland-prognoz-2026-12-06/</loc><lastmod>2026-12-07T00:14+03:00</lastmod><priority>0.3</priority></url>
   <url><loc>https://homieclub.co/tottenham-hotspur-arsenal-prognoz-2026-12-06/</loc><lastmod>2026-12-07T00:14+03:00</lastmod><priority>0.3</priority></url>
-  <url><loc>https://homieclub.co/racing-santander-deportivo-prognoz-2026-12-05/</loc><lastmod>2026-12-07T00:14+03:00</lastmod><priority>0.3</priority></url>
   <url><loc>https://homieclub.co/rayo-vallecano-levante-prognoz-2026-12-05/</loc><lastmod>2026-12-06T00:15+03:00</lastmod><priority>0.3</priority></url>
   <url><loc>https://homieclub.co/villarreal-real-sociedad-prognoz-2026-12-05/</loc><lastmod>2026-12-06T00:15+03:00</lastmod><priority>0.3</priority></url>
   <url><loc>https://homieclub.co/barcelona-celta-vigo-prognoz-2026-12-05/</loc><lastmod>2026-12-07T00:14+03:00</lastmod><priority>0.3</priority></url>
@@ -285,7 +282,6 @@
   <url><loc>https://homieclub.co/getafe-valencia-prognoz-2026-12-06/</loc><lastmod>2026-12-07T00:14+03:00</lastmod><priority>0.3</priority></url>
   <url><loc>https://homieclub.co/atletico-madrid-real-betis-prognoz-2026-12-06/</loc><lastmod>2026-12-07T06:15+03:00</lastmod><priority>0.3</priority></url>
   <url><loc>https://homieclub.co/sevilla-malaga-prognoz-2026-12-07/</loc><lastmod>2026-12-07T15:05+03:00</lastmod><priority>0.8</priority></url>
-  <url><loc>https://homieclub.co/monza-como-prognoz-2026-12-05/</loc><lastmod>2026-12-06T00:15+03:00</lastmod><priority>0.3</priority></url>
   <url><loc>https://homieclub.co/hk-avangard-hk-amur-prognoz-2026-12-06/</loc><lastmod>2026-12-06T18:13+03:00</lastmod><priority>0.3</priority></url>
   <url><loc>https://homieclub.co/hk-barys-hk-spartak-prognoz-2026-12-06/</loc><lastmod>2026-12-06T18:13+03:00</lastmod><priority>0.3</priority></url>
   <url><loc>https://homieclub.co/hk-salavat-yulaev-hk-severstal-prognoz-2026-12-06/</loc><lastmod>2026-12-06T18:13+03:00</lastmod><priority>0.3</priority></url>
@@ -319,7 +315,6 @@
   <url><loc>https://homieclub.co/marseille-nice-prognoz-2026-12-06/</loc><lastmod>2026-12-07T06:15+03:00</lastmod><priority>0.3</priority></url>
   <url><loc>https://homieclub.co/istanbul-basaksehir-fenerbahce-prognoz-2026-12-05/</loc><lastmod>2026-12-07T12:12+03:00</lastmod><priority>0.3</priority></url>
   <url><loc>https://homieclub.co/erzurum-bb-kocaelispor-prognoz-2026-12-06/</loc><lastmod>2026-12-06T18:13+03:00</lastmod><priority>0.3</priority></url>
-  <url><loc>https://homieclub.co/amed-sfk-alanyaspor-prognoz-2026-12-05/</loc><lastmod>2026-12-06T00:15+03:00</lastmod><priority>0.3</priority></url>
   <url><loc>https://homieclub.co/besiktas-samsunspor-prognoz-2026-12-06/</loc><lastmod>2026-12-07T00:14+03:00</lastmod><priority>0.3</priority></url>
   <url><loc>https://homieclub.co/genclerbirligi-eyupspor-prognoz-2026-12-06/</loc><lastmod>2026-12-07T00:14+03:00</lastmod><priority>0.3</priority></url>
   <url><loc>https://homieclub.co/trabzonspor-corum-fk-prognoz-2026-12-06/</loc><lastmod>2026-12-07T12:12+03:00</lastmod><priority>0.3</priority></url>
@@ -345,7 +340,7 @@
   <url><loc>https://homieclub.co/stade-rennais-dinamo-zagreb-prognoz-2026-12-10/</loc><lastmod>2026-12-07T00:14+03:00</lastmod><priority>0.8</priority></url>
   <url><loc>https://homieclub.co/ac-milan-sunderland-prognoz-2026-12-10/</loc><lastmod>2026-12-07T15:05+03:00</lastmod><priority>0.8</priority></url>
   <url><loc>https://homieclub.co/afc-bournemouth-viktoria-plzen-prognoz-2026-12-10/</loc><lastmod>2026-12-07T00:14+03:00</lastmod><priority>0.8</priority></url>
-  <url><loc>https://homieclub.co/liverpool-fc-porto-prognoz-2026-12-09/</loc><lastmod>2026-12-07T06:15+03:00</lastmod><priority>0.8</priority></url>
+  <url><loc>https://homieclub.co/liverpool-fc-porto-prognoz-2026-12-09/</loc><lastmod>2026-12-07T17:07+03:00</lastmod><priority>0.8</priority></url>
   <url><loc>https://homieclub.co/anderlecht-tsg-hoffenheim-prognoz-2026-12-10/</loc><lastmod>2026-12-07T00:14+03:00</lastmod><priority>0.8</priority></url>
   <url><loc>https://homieclub.co/ararat-armenia-nec-nijmegen-prognoz-2026-12-10/</loc><lastmod>2026-12-07T00:14+03:00</lastmod><priority>0.8</priority></url>
   <url><loc>https://homieclub.co/nk-celje-olympiacos-prognoz-2026-12-10/</loc><lastmod>2026-12-07T00:14+03:00</lastmod><priority>0.8</priority></url>
@@ -358,9 +353,6 @@
   <url><loc>https://homieclub.co/real-sociedad-torreense-prognoz-2026-12-10/</loc><lastmod>2026-12-07T06:15+03:00</lastmod><priority>0.8</priority></url>
   <url><loc>https://homieclub.co/corum-fk-amed-sfk-prognoz-2026-12-11/</loc><lastmod>2026-12-07T06:15+03:00</lastmod><priority>0.8</priority></url>
   <url><loc>https://homieclub.co/erzurum-bb-kasimpasa-prognoz-2026-12-12/</loc><lastmod>2026-12-07T06:15+03:00</lastmod><priority>0.8</priority></url>
-  <url><loc>https://homieclub.co/bolton-wanderers-blackburn-rovers-prognoz-2026-12-05/</loc><lastmod>2026-12-05T20:09+03:00</lastmod><priority>0.3</priority></url>
-  <url><loc>https://homieclub.co/bristol-city-swansea-city-prognoz-2026-12-05/</loc><lastmod>2026-12-05T20:09+03:00</lastmod><priority>0.3</priority></url>
-  <url><loc>https://homieclub.co/watford-millwall-prognoz-2026-12-05/</loc><lastmod>2026-12-06T06:13+03:00</lastmod><priority>0.3</priority></url>
   <url><loc>https://homieclub.co/cardiff-city-lincoln-city-prognoz-2026-12-05/</loc><lastmod>2026-12-06T00:15+03:00</lastmod><priority>0.3</priority></url>
   <url><loc>https://homieclub.co/charlton-athletic-birmingham-city-prognoz-2026-12-05/</loc><lastmod>2026-12-06T00:15+03:00</lastmod><priority>0.3</priority></url>
   <url><loc>https://homieclub.co/stoke-city-queens-park-rangers-prognoz-2026-12-05/</loc><lastmod>2026-12-06T00:15+03:00</lastmod><priority>0.3</priority></url>
@@ -408,7 +400,7 @@
   <url><loc>https://homieclub.co/montreal-canadiens-ottawa-senators-prognoz-2026-12-07/</loc><lastmod>2026-12-07T12:12+03:00</lastmod><priority>0.3</priority></url>
   <url><loc>https://homieclub.co/fulham-brentford-prognoz-2026-12-12/</loc><lastmod>2026-12-07T06:15+03:00</lastmod><priority>0.8</priority></url>
   <url><loc>https://homieclub.co/ipswich-town-newcastle-united-prognoz-2026-12-12/</loc><lastmod>2026-12-07T12:12+03:00</lastmod><priority>0.8</priority></url>
-  <url><loc>https://homieclub.co/liverpool-leeds-united-prognoz-2026-12-12/</loc><lastmod>2026-12-07T00:14+03:00</lastmod><priority>0.8</priority></url>
+  <url><loc>https://homieclub.co/liverpool-leeds-united-prognoz-2026-12-12/</loc><lastmod>2026-12-07T17:07+03:00</lastmod><priority>0.8</priority></url>
   <url><loc>https://homieclub.co/borussia-dortmund-fc-augsburg-prognoz-2026-12-12/</loc><lastmod>2026-12-07T12:12+03:00</lastmod><priority>0.8</priority></url>
   <url><loc>https://homieclub.co/fc-cologne-rb-leipzig-prognoz-2026-12-12/</loc><lastmod>2026-12-07T15:05+03:00</lastmod><priority>0.8</priority></url>
   <url><loc>https://homieclub.co/sc-paderborn-07-sv-elversberg-prognoz-2026-12-12/</loc><lastmod>2026-12-07T06:15+03:00</lastmod><priority>0.8</priority></url>
@@ -440,7 +432,7 @@
   <url><loc>https://homieclub.co/west-ham-united-bristol-city-prognoz-2026-12-12/</loc><lastmod>2026-12-07T00:14+03:00</lastmod><priority>0.6</priority></url>
   <url><loc>https://homieclub.co/wolverhampton-wanderers-millwall-prognoz-2026-12-12/</loc><lastmod>2026-12-07T00:14+03:00</lastmod><priority>0.6</priority></url>
   <url><loc>https://homieclub.co/lecce-sassuolo-prognoz-2026-12-12/</loc><lastmod>2026-12-07T00:14+03:00</lastmod><priority>0.8</priority></url>
-  <url><loc>https://homieclub.co/manchester-city-chelsea-prognoz-2026-12-12/</loc><lastmod>2026-12-07T00:14+03:00</lastmod><priority>0.8</priority></url>
+  <url><loc>https://homieclub.co/manchester-city-chelsea-prognoz-2026-12-12/</loc><lastmod>2026-12-07T17:07+03:00</lastmod><priority>0.8</priority></url>
   <url><loc>https://homieclub.co/real-betis-racing-santander-prognoz-2026-12-12/</loc><lastmod>2026-12-07T06:15+03:00</lastmod><priority>0.8</priority></url>
   <url><loc>https://homieclub.co/como-bologna-prognoz-2026-12-12/</loc><lastmod>2026-12-07T00:14+03:00</lastmod><priority>0.8</priority></url>
   <url><loc>https://homieclub.co/borussia-monchengladbach-eintracht-frankfurt-prognoz-2026-12-12/</loc><lastmod>2026-12-07T12:12+03:00</lastmod><priority>0.8</priority></url>
@@ -488,7 +480,7 @@
   <url><loc>https://homieclub.co/werder-bremen-bayer-leverkusen-prognoz-2026-12-13/</loc><lastmod>2026-12-07T12:12+03:00</lastmod><priority>0.8</priority></url>
   <url><loc>https://homieclub.co/parma-fiorentina-prognoz-2026-12-13/</loc><lastmod>2026-12-07T15:05+03:00</lastmod><priority>0.8</priority></url>
   <url><loc>https://homieclub.co/stade-rennais-as-monaco-prognoz-2026-12-13/</loc><lastmod>2026-12-07T06:15+03:00</lastmod><priority>0.8</priority></url>
-  <url><loc>https://homieclub.co/st-louis-blues-colorado-avalanche-prognoz-2026-12-09/</loc><lastmod>2026-12-07T07:07+03:00</lastmod><priority>0.6</priority></url>
+  <url><loc>https://homieclub.co/st-louis-blues-colorado-avalanche-prognoz-2026-12-09/</loc><lastmod>2026-12-07T17:07+03:00</lastmod><priority>0.6</priority></url>
   <url><loc>https://homieclub.co/calgary-flames-nashville-predators-prognoz-2026-12-09/</loc><lastmod>2026-12-07T06:15+03:00</lastmod><priority>0.6</priority></url>
   <url><loc>https://homieclub.co/san-jose-sharks-seattle-kraken-prognoz-2026-12-09/</loc><lastmod>2026-12-07T15:05+03:00</lastmod><priority>0.6</priority></url>
   <url><loc>https://homieclub.co/az-alkmaar-nec-nijmegen-prognoz-2026-12-13/</loc><lastmod>2026-12-07T06:15+03:00</lastmod><priority>0.6</priority></url>
