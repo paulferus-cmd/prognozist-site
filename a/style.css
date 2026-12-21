@@ -140,6 +140,15 @@ background:var(--chan);color:var(--plate-ink);font:800 var(--step-1)/1.2 var(--b
 @media(max-width:640px){.fc{gap:2px}.fc i{width:19px;height:19px;font-size:12px}}
 
 /* карточки матчей: чёрная строка лиги, строки команд с язычком цвета клуба, жёлтая плашка выбора */
+/* «Посчитать любой матч»: чёрная плита, белые поля, три доли шансов шириной по проценту */
+.sim{background:#000;padding:var(--space-m);margin:var(--space-m) 0}.sim h2{margin-top:0}.sim .note{margin:0}
+.sim-f{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:0 0 var(--space-m)}
+.sim label{display:grid;gap:6px;font-size:var(--step--1);font-weight:700;color:var(--soft)}
+.sim select{width:100%;min-height:48px;padding:10px 12px;border:0;border-radius:0;background:var(--plate);color:var(--plate-ink);font:800 var(--step-0)/1.2 var(--body)}
+.sim-p{display:flex;gap:4px;margin:0 0 var(--space-s)}.sim-p div{flex:1 1 0;min-width:0;padding:12px;background:var(--bowl2);display:grid;gap:4px;align-content:start}
+.sim-p b{font:900 var(--step-4)/1 var(--head);font-variant-numeric:tabular-nums}.sim-p span{font-size:var(--step--1);font-weight:700;line-height:1.25;overflow-wrap:anywhere}
+.sim-p .h{background:var(--chan);color:var(--plate-ink)}.sim-p .a{background:var(--plate);color:var(--plate-ink)}
+@media(max-width:640px){.sim-f{grid-template-columns:1fr 1fr}.sim-f label:first-child{grid-column:1/-1}.sim-p div{padding:10px 8px}}
 .flt{display:flex;gap:8px;overflow-x:auto;padding:4px 0 0;margin:0 0 -18px;scrollbar-width:none}.flt::-webkit-scrollbar{display:none}
 .flt button{flex:none;min-height:44px;cursor:pointer;border:0;padding:10px 16px;color:var(--ink);background:#000;font:700 var(--step-0)/1.2 var(--body)}
 .flt button:hover{background:var(--bowl2)}.flt button[aria-pressed=true]{background:var(--plate);color:var(--plate-ink)}

@@ -44,6 +44,64 @@
     });
   }
 
+  /* ── «Посчитать любой матч» (/ii-prognozy/): формула та же, что tables.sim; #hk-ak-bars в адресе — команда уже выбрана ── */
+  $$('.sim').forEach(function (box) {
+    var D = JSON.parse(box.querySelector('script').textContent), S = {}, used = false, out = box.querySelector('.sim-r');
+    $$('select', box).forEach(function (x) { S[x.dataset.s] = x; });
+    var opt = function (sel, list, val) {
+      sel.textContent = '';
+      list.forEach(function (v) { sel.add(new Option(v[1], v[0], false, v[0] === val)); });
+    };
+    var el = function (tag, cls, text) { var n = document.createElement(tag); if (cls) n.className = cls; if (text) n.textContent = text; return n; };
+    var pois = function (l) { var p = [Math.exp(-l)]; for (var i = 1; i < 13; i++) p.push(p[i - 1] * l / i); return p; };
+    var teams = function (h, a) {
+      var t = D.l[S.l.value].t;
+      opt(S.h, t, h || t[0][0]);
+      opt(S.a, t, a || t.filter(function (x) { return x[0] !== S.h.value; })[0][0]);
+    };
+    var draw = function () {
+      var L = D.l[S.l.value], get = function (s) { return L.t.filter(function (x) { return x[0] === s; })[0]; };
+      out.textContent = '';
+      if (S.h.value === S.a.value) { out.append(el('p', '', 'Выберите две разные команды.')); return; }
+      var h = get(S.h.value), a = get(S.a.value), lh = L.mu * h[2] * a[3] * L.up, la = L.mu * a[2] * h[3] / L.up, P = pois(lh), Q = pois(la);
+      var win = 0, eq = 0, loss = 0, over = 0, line = L.ice ? Math.floor(2 * L.mu) + 0.5 : 2.5, best = [];
+      P.forEach(function (p, i) { Q.forEach(function (q, j) {
+        var v = p * q;
+        if (i > j) win += v; else if (i < j) loss += v; else eq += v;
+        if (i + j > line) over += v;
+        best.push([v, i + ':' + j]);
+      }); });
+      best.sort(function (x, y) { return y[0] - x[0]; });
+      var pc = function (v) { return Math.round(100 * v); }, row = el('div', 'sim-p');
+      [[win, h[1], 'h'], [eq, L.ice ? 'Овертайм' : 'Ничья', 'x'], [loss, a[1], 'a']].forEach(function (c) {
+        var d = el('div', c[2]); d.style.flexGrow = Math.max(c[0], 0.16) * 100;
+        d.append(el('b', '', pc(c[0]) + '%'), el('span', '', c[1])); row.append(d);
+      });
+      out.append(row, el('p', '', 'Ждём около ' + (lh + la).toFixed(1).replace('.', ',') + (L.ice ? ' шайбы' : ' гола') + (L.ice ? ' в основное время' : '') +
+        '. Тотал больше ' + line + ' — ' + pc(over) + '%. Вероятные счета: ' + best.slice(0, 3).map(function (b) { return b[1] + ' (' + pc(b[0]) + '%)'; }).join(', ') + '.'));
+      var ai = D.ai[[S.l.value, h[0], a[0]].join('|')];
+      if (ai) {
+        var w = el('p', 'sim-ai', 'Этот матч ' + ai[2] + ' разобрал ИИ. Его прогноз: ' + ai[1] + '. '), lk = el('a', '', 'Открыть разбор');
+        lk.href = '../' + ai[0] + '/'; w.append(lk); out.append(w);
+      }
+    };
+    var codes = Object.keys(D.l), want = decodeURIComponent(location.hash.slice(1)), start = (D.first || codes[0]).split('|');
+    if (want) codes.some(function (c) {
+      if (!D.l[c].t.some(function (x) { return x[0] === want; })) return false;
+      var near = Object.keys(D.ai).filter(function (k) { return k.split('|').slice(1).indexOf(want) >= 0; }).pop();
+      start = near ? near.split('|') : [c, want];
+      return true;
+    });
+    opt(S.l, codes.map(function (c) { return [c, D.l[c].n]; }), start[0]);
+    teams(start[1], start[2]); draw(); box.hidden = false;
+    if (want && want !== 'sim') box.scrollIntoView();
+    box.addEventListener('change', function (e) {
+      if (e.target === S.l) teams();
+      draw();
+      if (ym && window.ym && !used) { used = true; window.ym(ym, 'params', { sim: S.l.value }); }
+    });
+  });
+
   /* ── фильтр по лиге ── */
   $$('.flt').forEach(function (f) {
     f.addEventListener('click', function (e) {
